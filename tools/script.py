@@ -35,7 +35,7 @@ CODE = [
     ("death", "death, after the number of meals", GAME, "screens", r'center\(total\.\." ', r'",92,5\)', 26),
     ("death", "death, after the x button", GAME, "screens", r'center\(gx\.\." ', r'",108,7\)', 28),
     ("death", "death, after the o button", GAME, "screens", r'center\(go\.\." ', r'",116,5\)', 28),
-    ("end", "ending, heading", GAME, "screens", r'center\("\\\^w\\\^t', r'",96,10\)', 16),
+    ("end", "ending, heading", GAME, "screens", r'center\("\\\^t', r'",96,10\)', 31),
     ("end", "ending, after the number of meals", GAME, "screens", r'center\(total\.\." ', r'",110,6\)', 26),
 ]
 SECTIONS = {
@@ -46,8 +46,8 @@ SECTIONS = {
              "and there is room for 9 lines, but only 6 in rite i",
     "gifts": "the gifts: the cards are narrow, so up to 2 lines of 8 letters",
     "death": "when she starves, up to 26 letters",
-    "end": "when the last rite is finished. the heading has up to 16 letters",
-    "notes": "the notes, in the order they are found: up to 6 lines of 27 letters, "
+    "end": "when the last rite is finished. the heading has up to 31 letters",
+    "notes": "the notes, in the order they are found: up to 6 lines of 29 letters, "
              "and one line of 31 for her answer",
 }
 INTRO = """(daughter of the unlight: all the words in the game)
@@ -86,7 +86,7 @@ def slots(files):
         row("gifts", f"gift {i+1} ({g[3]}), name", GAME, 8, 1, "gifts", i, 0)
         row("gifts", f"gift {i+1} ({g[3]}), what it does", GAME, 8, 2, "gifts", i, 1)
     for i in range(len(table(files["config"], "story")[0])):
-        row("notes", f"note {NUM[i]}", CARRIER, 27, 6, "story", i, 0)
+        row("notes", f"note {NUM[i]}", CARRIER, 29, 6, "story", i, 0)
         row("notes", f"note {NUM[i]}, answer", HER, 31, 1, "story", i, 1)
     return out
 

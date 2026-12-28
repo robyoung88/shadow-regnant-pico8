@@ -82,9 +82,11 @@ end
 function drw.note()
  drawash()
  center("\^t"..numerals[notes],8,10)
- rectfill(5,22,122,82,6)
- rect(7,24,120,80,5)
- for i,l in ipairs(split(story[notes][1],";")) do center(l,22+i*8,0) end
+ rectfill(1,22,126,82,6)
+ rect(3,24,124,80,5)
+ -- in the middle of the page, however many lines there are
+ local w=split(story[notes][1],";")
+ for i,l in ipairs(w) do center(l,46-#w*4+i*8,0) end
  if st>60 then
   center(story[notes][2],94,8)
   center(gx,118,7)
@@ -154,7 +156,7 @@ function drw.reign()
  sigil(64,46,56,2,-t()/50)
  drawash()
  drawmask(64,46,1)
- center("\^w\^tall is web",96,10)
+ center("\^tthe dark falls still",96,10)
  center(total.." devoured",110,6)
  if (st>90) center(gx,120,8)
 end

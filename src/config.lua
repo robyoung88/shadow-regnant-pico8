@@ -94,8 +94,8 @@ the mournful|5,5,1|6|2|they come from every side;to the last place i fed.;;their
 the light|4,1,3|7|2|an old star in a glass.;it swells and it fades.;;bright, it burns my mouth.;strike when the glass is dim.
 the vigil|6,6,1|6|2|two walk as one, each watching;where the other does not.;;neither of them;ever looks behind.
 the phials|7,7,1|6|3|two guard another. one hunts,;one throws a star at any noise.;;when it lands, i run,;or put stone between us.
-the procession|1,2,4,5,6,7,7,9,9|8|3|they come together now.;;one scream will scatter them.
-the offering|2,4,5,6,7,7,9,9|10|3|no more hiding what i am.;;feed, until the dark;has only my name.]]
+the encroaching|1,2,4,5,6,7,7,9,9|8|3|they come together now.;;one scream will scatter them.
+the envelopment|2,4,5,6,7,7,9,9|10|3|no more hiding what i am.;;feed, until the dark;has only my name.]]
 numerals=split"i,ii,iii,iv,v,vi,vii,viii,ix,x,xi,xii"
 
 -- ways to play, chosen on the title once the last rite has been finished:
@@ -104,20 +104,20 @@ modes=split"a new hunger,the last rites"
 
 -- notes, one row each, found in this order. their carriers only come when the last
 -- rites are played again:
---   1 [string]: what the carrier wrote, with ; between lines. 6 lines of 27 letters
+--   1 [string]: what the carrier wrote, with ; between lines. 6 lines of 29 letters
 --   2 [string]: what she thinks of it
-story=rows[[placeholder for note i|placeholder for answer i
-placeholder for note ii|placeholder for answer ii
-placeholder for note iii|placeholder for answer iii
-placeholder for note iv|placeholder for answer iv
-placeholder for note v|placeholder for answer v
-placeholder for note vi|placeholder for answer vi
-placeholder for note vii|placeholder for answer vii
-placeholder for note viii|placeholder for answer viii
-placeholder for note ix|placeholder for answer ix
-placeholder for note x|placeholder for answer x
-placeholder for note xi|placeholder for answer xi
-placeholder for note xii|placeholder for answer xii]]
+story=rows[[he was lost in the utter dark;where bravery fears to tread.;;he must be saved.|my dark.
+something dwells in the dark.;it is hungry.;it sees the light;and hunts it.;;he must be saved.|they have forgotten my name.
+we know where he is not.;he may have fallen;or been taken by the dark.;;he must be saved.|all dark is mine.
+hope is fading;with the dwindling light.;as above, so below.;;he must be recovered.|still it burns.
+he carries our fate.;we must bear it onwards.;;he must be recovered.|fate is mine to weave.
+beware of the shadow;and the silken thread;twice wolf in alacrity;twice viper in toxicity.;;he must be recovered.|they know my face.
+you must claim it;for the good of mankind.;the world wanes;;bring back the light.|preserve the dark.
+it will be yours;face down your fear;she is finite;;bring back the light.|i will die with the world.
+all is lost;but we may have retribution.;;bring back the light.|their flesh is thin.
+suffering, we endure;our love outlasts the cold;we seek the light;that they do not;;bury it.|their love is thin gruel.
+fear not the creature;your tribute gives us hope;a new day will come.;;bury the old.|their hope is bitter.
+the tale is obscured;a hidden place in the dark;let her suffer alone;;it is forgotten.|it has been found.]]
 
 -- gifts, one to choose after each rite, one row each:
 --   1 [string]: name

@@ -95,13 +95,13 @@ one throws a star at any noise.
 when it lands, i run,
 or put stone between us.
 
-Rite IX, name [game]: the procession
+Rite IX, name [game]: the encroaching
 
 Rite IX, before the hunt [daughter]: they come together now.
 
 one scream will scatter them.
 
-Rite X, name [game]: the offering
+Rite X, name [game]: the envelopment
 
 Rite X, before the hunt [daughter]: no more hiding what i am.
 
@@ -157,59 +157,107 @@ Death, after the x button [game]: rise again
 Death, after the o button [game]: let it end
 
 
-(----- when the last rite is finished. the heading has up to 16 letters -----)
+(----- when the last rite is finished. the heading has up to 31 letters -----)
 
-Ending, heading [game]: all is web
+Ending, heading [game]: the dark falls still
 
 Ending, after the number of meals [game]: devoured
 
 
-(----- the notes, in the order they are found: up to 6 lines of 27 letters, and one line of 31 for her answer -----)
+(----- the notes, in the order they are found: up to 6 lines of 29 letters, and one line of 31 for her answer -----)
 
-Note I [carrier]: placeholder for note i
+Note I [carrier]: he was lost in the utter dark
+Where bravery fears to tread.
 
-Note I, answer [daughter]: placeholder for answer i
+He must be saved.
 
-Note II [carrier]: placeholder for note ii
+Note I, answer [daughter]: my dark.
 
-Note II, answer [daughter]: placeholder for answer ii
+Note II [carrier]: something dwells in the dark.
+It is hungry.
+It sees the light
+And hunts it.
 
-Note III [carrier]: placeholder for note iii
+He must be saved.
 
-Note III, answer [daughter]: placeholder for answer iii
+Note II, answer [daughter]: they have forgotten my name.
 
-Note IV [carrier]: placeholder for note iv
+Note III [carrier]: we know where he is not.
+He may have fallen
+Or been taken by the dark.
 
-Note IV, answer [daughter]: placeholder for answer iv
+He must be saved.
 
-Note V [carrier]: placeholder for note v
+Note III, answer [daughter]: all dark is mine.
 
-Note V, answer [daughter]: placeholder for answer v
+Note IV [carrier]: hope is fading
+With the dwindling light.
+As above, so below.
 
-Note VI [carrier]: placeholder for note vi
+He must be recovered.
 
-Note VI, answer [daughter]: placeholder for answer vi
+Note IV, answer [daughter]: still it burns.
 
-Note VII [carrier]: placeholder for note vii
+Note V [carrier]: he carries our fate.
+We must bear it onwards.
 
-Note VII, answer [daughter]: placeholder for answer vii
+He must be recovered.
 
-Note VIII [carrier]: placeholder for note viii
+Note V, answer [daughter]: fate is mine to weave.
 
-Note VIII, answer [daughter]: placeholder for answer viii
+Note VI [carrier]: beware of the shadow
+And the silken thread
+Twice wolf in alacrity
+Twice viper in toxicity.
 
-Note IX [carrier]: placeholder for note ix
+He must be recovered.
 
-Note IX, answer [daughter]: placeholder for answer ix
+Note VI, answer [daughter]: they know my face.
 
-Note X [carrier]: placeholder for note x
+Note VII [carrier]: you must claim it
+For the good of mankind.
+The world wanes
 
-Note X, answer [daughter]: placeholder for answer x
+Bring back the light.
 
-Note XI [carrier]: placeholder for note xi
+Note VII, answer [daughter]: preserve the dark.
 
-Note XI, answer [daughter]: placeholder for answer xi
+Note VIII [carrier]: it will be yours
+Face down your fear
+She is finite
 
-Note XII [carrier]: placeholder for note xii
+Bring back the light.
 
-Note XII, answer [daughter]: placeholder for answer xii
+Note VIII, answer [daughter]: I will die with the world.
+
+Note IX [carrier]: all is lost
+But we may have retribution.
+
+Bring back the light.
+
+Note IX, answer [daughter]: their flesh is thin.
+
+Note X [carrier]: suffering, we endure
+Our love outlasts the cold
+We seek the light
+that they do not
+
+Bury it.
+
+Note X, answer [daughter]: their love is thin gruel.
+
+Note XI [carrier]: fear not the creature
+Your tribute gives us hope
+A new day will come.
+
+Bury the old.
+
+Note XI, answer [daughter]: their hope is bitter.
+
+Note XII [carrier]: the tale is obscured
+A hidden place in the dark
+Let her suffer alone
+
+It is forgotten.
+
+Note XII, answer [daughter]: It has been found.

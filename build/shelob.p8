@@ -57,22 +57,22 @@ the mournful|5,5,1|6|2|they come from every side;to the last place i fed.;;their
 the light|4,1,3|7|2|an old star in a glass.;it swells and it fades.;;bright, it burns my mouth.;strike when the glass is dim.
 the vigil|6,6,1|6|2|two walk as one, each watching;where the other does not.;;neither of them;ever looks behind.
 the phials|7,7,1|6|3|two guard another. one hunts,;one throws a star at any noise.;;when it lands, i run,;or put stone between us.
-the procession|1,2,4,5,6,7,7,9,9|8|3|they come together now.;;one scream will scatter them.
-the offering|2,4,5,6,7,7,9,9|10|3|no more hiding what i am.;;feed, until the dark;has only my name.]]
+the encroaching|1,2,4,5,6,7,7,9,9|8|3|they come together now.;;one scream will scatter them.
+the envelopment|2,4,5,6,7,7,9,9|10|3|no more hiding what i am.;;feed, until the dark;has only my name.]]
 numerals=split"i,ii,iii,iv,v,vi,vii,viii,ix,x,xi,xii"
 modes=split"a new hunger,the last rites"
-story=rows[[placeholder for note i|placeholder for answer i
-placeholder for note ii|placeholder for answer ii
-placeholder for note iii|placeholder for answer iii
-placeholder for note iv|placeholder for answer iv
-placeholder for note v|placeholder for answer v
-placeholder for note vi|placeholder for answer vi
-placeholder for note vii|placeholder for answer vii
-placeholder for note viii|placeholder for answer viii
-placeholder for note ix|placeholder for answer ix
-placeholder for note x|placeholder for answer x
-placeholder for note xi|placeholder for answer xi
-placeholder for note xii|placeholder for answer xii]]
+story=rows[[he was lost in the utter dark;where bravery fears to tread.;;he must be saved.|my dark.
+something dwells in the dark.;it is hungry.;it sees the light;and hunts it.;;he must be saved.|they have forgotten my name.
+we know where he is not.;he may have fallen;or been taken by the dark.;;he must be saved.|all dark is mine.
+hope is fading;with the dwindling light.;as above, so below.;;he must be recovered.|still it burns.
+he carries our fate.;we must bear it onwards.;;he must be recovered.|fate is mine to weave.
+beware of the shadow;and the silken thread;twice wolf in alacrity;twice viper in toxicity.;;he must be recovered.|they know my face.
+you must claim it;for the good of mankind.;the world wanes;;bring back the light.|preserve the dark.
+it will be yours;face down your fear;she is finite;;bring back the light.|i will die with the world.
+all is lost;but we may have retribution.;;bring back the light.|their flesh is thin.
+suffering, we endure;our love outlasts the cold;we seek the light;that they do not;;bury it.|their love is thin gruel.
+fear not the creature;your tribute gives us hope;a new day will come.;;bury the old.|their hope is bitter.
+the tale is obscured;a hidden place in the dark;let her suffer alone;;it is forgotten.|it has been found.]]
 gifts=rows[[reach|strike;further|1|reach
 haste|walk;faster|2|haste
 silk|longer;lines|3|silk
@@ -1054,9 +1054,10 @@ end
 function drw.note()
 drawash()
 center("\^t"..numerals[notes],8,10)
-rectfill(5,22,122,82,6)
-rect(7,24,120,80,5)
-for i,l in ipairs(split(story[notes][1],";")) do center(l,22+i*8,0) end
+rectfill(1,22,126,82,6)
+rect(3,24,124,80,5)
+local w=split(story[notes][1],";")
+for i,l in ipairs(w) do center(l,46-#w*4+i*8,0) end
 if st>60 then
 center(story[notes][2],94,8)
 center(gx,118,7)
@@ -1097,7 +1098,7 @@ sigil(64,46,40+sin(t()/6)*3,8,t()/30)
 sigil(64,46,56,2,-t()/50)
 drawash()
 drawmask(64,46,1)
-center("\^w\^tall is web",96,10)
+center("\^tthe dark falls still",96,10)
 center(total.." devoured",110,6)
 if (st>90) center(gx,120,8)
 end
