@@ -28,6 +28,9 @@ folder, then type `load shelob.p8.png` and `run`.
 There are ten rites. After each one you choose a gift. If you starve, you try the same rite
 again.
 
+Once you finish the last rite, the title screen also offers the last two rites on their own.
+You start them with the gifts you had when you last reached them.
+
 ## Building
 
 The commented source is in `src`, and `shelob.p8` includes it, so you can run that cart
@@ -36,7 +39,8 @@ Python 3, and PICO-8 for the `.png` and the compressed size check.
 
 ```
 tools/build.py --png    # release cart, in build/
-tools/debug.sh          # the same with a level select in the pause menu
+tools/debug.sh          # the same with a level select in the pause menu, the last rites
+                        # unlocked, and a save that is gone when it stops
 ```
 
 The build reports how much of each limit is used, and fails if the cart is too big.

@@ -17,20 +17,25 @@ function go_to(s)
  if (n!=tune) music(n,900,3) tune=n
 end
 
--- start a new game
+-- start a new game, or the last two rites again
+--
+-- those start with the gifts she had when she last reached them from the first rite.
+--
 -- args: none
 -- returns: nothing
 -- callers: upd.title
 -- globals:
+--   rites [table]: the levels
 --   gifts [table]: all gifts
 --   have [table]: how many she has of each gift, by key; changed here
 --   hunger [number]: strength left, 0-100. at 0 she dies; changed here
 --   total [number]: meals in this game; changed here
 --   rite [number]: current level; changed here
+--   mode [number]: way to play, 1=all rites, 2=the last two
 function newgame()
  have={}
- for g in all(gifts) do have[g[1]]=0 end
- hunger,rite,total=100,1,0
+ for i,g in ipairs(gifts) do have[g[1]]=mode==2 and dget(i) or 0 end
+ hunger,rite,total=100,mode==2 and #rites-1 or 1,0
  go_to("rite")
 end
 
@@ -85,12 +90,17 @@ function pressed(n)
  if (btnp(5) and st>n) sfx(1,3) return true
 end
 
--- title: wait for a button
+-- title: choose a way to play, if the last rite has been finished, and wait for a
+-- button
 -- args: none
 -- returns: nothing
 -- callers: _update60
--- globals: none
+-- globals:
+--   rites [table]: the levels
+--   best [number]: highest rite finished, saved
+--   mode [number]: way to play, 1=all rites, 2=the last two; changed here
 function upd.title()
+ if (best==#rites and (btnp(0) or btnp(1))) mode=3-mode sfx(0,3)
  if (pressed(20)) newgame()
 end
 
@@ -186,6 +196,8 @@ end
 -- returns: nothing
 -- callers: _update60
 -- globals:
+--   rites [table]: the levels
+--   gifts [table]: all gifts
 --   have [table]: how many she has of each gift, by key; changed here
 --   rite [number]: current level; changed here
 --   choice [table]: the three gifts on offer; changed here
@@ -199,6 +211,10 @@ function upd.gift()
  if pressed(30) then
   have[choice[pick][1]]+=1
   rite+=1
+  -- keep her gifts, to play the last two rites again
+  if rite==#rites-1 then
+   for i,g in ipairs(gifts) do dset(i,have[g[1]]) end
+  end
   go_to("rite")
  end
 end
@@ -219,9 +235,11 @@ end
 -- args: none
 -- returns: nothing
 -- callers: _update60
--- globals: none
+-- globals:
+--   mode [number]: way to play, 1=all rites, 2=the last two; changed here
 function upd.reign()
- if (pressed(90)) go_to("title")
+ -- the title then shows that the last rites can be played again
+ if (pressed(90)) mode=2 go_to("title")
 end
 
 -- throw blood and ash around a place

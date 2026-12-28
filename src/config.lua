@@ -97,10 +97,15 @@ the procession|1,2,4,5,6,7,7,8,8|8|3|they come together now.;;one scream will sc
 the offering|2,4,5,6,7,7,8,8|10|3|no more hiding what i am.;;feed, until the dark;has only my name.]]
 numerals=split"i,ii,iii,iv,v,vi,vii,viii,ix,x"
 
+-- ways to play, chosen on the title once the last rite has been finished:
+-- 1 all rites, 2 the last two again
+modes=split"a new hunger,the last rites"
+
 -- gifts, one to choose after each rite, one row each:
 --   1 [string]: name, also its key in have
 --   2 [string]: what it does, with ; between lines
 --   3 [number]: its mark, 1-6
+-- the save keeps their numbers in this order, so new ones go at the end
 gifts=rows[[reach|strike;further|1
 haste|walk;faster|2
 silk|longer;lines|3

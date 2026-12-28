@@ -59,6 +59,7 @@ the phials|7,7,1|6|3|two guard another. one hunts,;one throws a star at any nois
 the procession|1,2,4,5,6,7,7,8,8|8|3|they come together now.;;one scream will scatter them.
 the offering|2,4,5,6,7,7,8,8|10|3|no more hiding what i am.;;feed, until the dark;has only my name.]]
 numerals=split"i,ii,iii,iv,v,vi,vii,viii,ix,x"
+modes=split"a new hunger,the last rites"
 gifts=rows[[reach|strike;further|1
 haste|walk;faster|2
 silk|longer;lines|3
@@ -628,8 +629,8 @@ if (n!=tune) music(n,900,3) tune=n
 end
 function newgame()
 have={}
-for g in all(gifts) do have[g[1]]=0 end
-hunger,rite,total=100,1,0
+for i,g in ipairs(gifts) do have[g[1]]=mode==2 and dget(i) or 0 end
+hunger,rite,total=100,mode==2 and #rites-1 or 1,0
 go_to("rite")
 end
 function newhunt()
@@ -656,6 +657,7 @@ function pressed(n)
 if (btnp(5) and st>n) sfx(1,3) return true
 end
 function upd.title()
+if (best==#rites and (btnp(0) or btnp(1))) mode=3-mode sfx(0,3)
 if (pressed(20)) newgame()
 end
 function upd.rite()
@@ -713,6 +715,9 @@ if (o!=pick) sfx(0,3)
 if pressed(30) then
 have[choice[pick][1]]+=1
 rite+=1
+if rite==#rites-1 then
+for i,g in ipairs(gifts) do dset(i,have[g[1]]) end
+end
 go_to("rite")
 end
 end
@@ -721,7 +726,7 @@ if (pressed(60)) hunger=100 go_to("rite")
 if (btnp(4) and st>60) go_to("title")
 end
 function upd.reign()
-if (pressed(90)) go_to("title")
+if (pressed(90)) mode=2 go_to("title")
 end
 function burst(o,n)
 for i=1,n do
@@ -1003,7 +1008,8 @@ drawmask(64,44,mid(0,sin(t()/7)*-2+1,1))
 center("\^w\^tdaughter",87,7)
 center("\^w\^tof the unlight",99,7)
 center("the dark must be fed",112,13)
-center("press "..gx,121,st%80<56 and 8 or 2)
+center(best<#rites and "press "..gx
+or "\139 "..modes[mode].." \145  "..gx,121,st%80<56 and 8 or 2)
 if (best>0) print(numerals[best],3,3,10)
 end
 function drw.rite()
@@ -1062,7 +1068,7 @@ if (st>90) center(gx,120,8)
 end
 function _init()
 cartdata("robyoung88_dotu_1")
-best=dget(0)
+best,mode=dget(0),1
 poke(0x5f5c,255)
 pal({[0]=0,129,130,128,132,133,134,7,136,4,9,11,12,141,8,15},1)
 menuitem(1,"leave the dark",function() go_to("title") end)

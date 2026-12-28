@@ -1,8 +1,13 @@
 -- debug -----------------------
 -- only in the debug cart, see tools/debug.sh
 
--- never touch the best rite saved by the real game
-function dset() end
+-- a save of its own that is gone when the cart stops, so that the real one is never
+-- touched. it starts with the last rite finished and eight gifts, so that the last
+-- rites can be played again from the title
+save=split"1,2,1,1,1,2"
+save[0]=10
+function dget(i) return save[i] or 0 end
+function dset(i,v) save[i]=v end
 
 -- open the level select. the hunt waits behind it
 -- args: none

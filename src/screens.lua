@@ -22,9 +22,12 @@ end
 -- returns: nothing
 -- callers: _draw
 -- globals:
+--   rites [table]: the levels
 --   numerals [table]: roman numerals
+--   modes [table]: names of the ways to play
 --   gx [string]: x button glyph
 --   best [number]: highest rite finished, saved
+--   mode [number]: way to play, 1=all rites, 2=the last two
 --   st [number]: frames spent on this screen
 function drw.title()
  sigil(64,44,44,2,t()/90)
@@ -33,7 +36,8 @@ function drw.title()
  center("\^w\^tdaughter",87,7)
  center("\^w\^tof the unlight",99,7)
  center("the dark must be fed",112,13)
- center("press "..gx,121,st%80<56 and 8 or 2)
+ center(best<#rites and "press "..gx
+  or "\139 "..modes[mode].." \145  "..gx,121,st%80<56 and 8 or 2)
  if (best>0) print(numerals[best],3,3,10)
 end
 
