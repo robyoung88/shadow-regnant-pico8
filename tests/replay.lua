@@ -1,0 +1,8 @@
+sv={} srand(5) _i() wait(30) keys={[1]=true} tick() keys={} ok("no replay at first",mode==1) drw.title() press(5) ok("starts at one",rite==1)
+function win() while state=="rite" do wait(25) press(5) end nextin=30000 preys={} she.st="prowl" eaten=99 tick() if state=="gift" then _d() wait(31) press(5) end end
+for i=1,7 do win() end ok("nothing kept yet",rite==8 and sv[1]==nil) win() h=have n=0 same=true for i,g in ipairs(gifts) do n+=sv[i] same=same and sv[i]==have[g[4]] end ok("eight gifts kept",rite==9 and n==8 and same,n)
+win() n=0 for i=1,6 do n+=sv[i] end ok("ninth not kept",rite==10 and n==8) ok("still locked",best==9) win() ok("reign",state=="reign" and best==10) wait(91) press(5) ok("title offers replay",state=="title" and mode==2) _d()
+for z=1,2 do wait(21) press(5) n=0 for g in all(gifts) do n+=have[g[4]] end ok("replay at nine",state=="rite" and rite==9 and n==8 and total==0 and hunger==100,n) wait(25) press(5) ok("hunts",state=="hunt") hunger=.01 tick() ok("dies",state=="dead") wait(61) press(5) ok("same rite again",state=="rite" and rite==9) win() ok("on to ten",rite==10) win() ok("reign again",state=="reign") n=0 for i=1,6 do n+=sv[i] end ok("save unchanged",n==8) wait(91) press(5) end
+sv2=sv _i() ok("after restart",best==10 and mode==1) wait(5) press(1) ok("right",mode==2) press(1) press(1) ok("three ways",mode==3) press(0) press(0) press(0) ok("left",mode==1) wait(21) press(5) n=0 for g in all(gifts) do n+=have[g[4]] end ok("new game is new",rite==1 and n==0)
+go_to("title") wait(5) press(1) wait(21) press(5) go_to("title") ok("choice stays",mode==2)
+printh("done")

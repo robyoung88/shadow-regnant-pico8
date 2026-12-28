@@ -48,6 +48,9 @@ tools/debug.sh          # the same with a level select in the pause menu, the la
                         # unlocked, and a save that is gone when it stops
 ```
 
+`tests/run.py` plays the game without a window and checks its rules. With `--shots` it also
+saves pictures of all screens, and with `--bot` a simple bot plays the last rites.
+
 The build reports how much of each limit is used, and fails if the cart is too big.
 
 To edit the words of the game as plain text, take them out with `tools/script.py export`,
