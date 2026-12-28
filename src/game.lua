@@ -7,8 +7,8 @@
 -- callers: newgame, newhunt, upd.title, upd.hunt, upd.note, offer, upd.gift,
 --   upd.dead, upd.reign, _init
 -- globals:
---   notes [number]: how many notes she has found, saved
 --   woe [number]: how much harder the notes have made it, 0-3; changed here
+--   notes [number]: how many notes she has found, saved
 --   mode [number]: way to play, 1=all rites, 2=the last two
 --   tune [number]: music pattern that was started last; changed here
 --   state [string]: current screen; changed here
@@ -35,8 +35,8 @@ end
 --   have [table]: how many she has of each gift, by key; changed here
 --   hunger [number]: strength left, 0-100. at 0 she dies; changed here
 --   total [number]: meals in this game; changed here
---   rite [number]: current level; changed here
 --   noted [boolean]: she has found a note in this game; changed here
+--   rite [number]: current level; changed here
 --   mode [number]: way to play, 1=all rites, 2=the last two
 function newgame()
  have={}
@@ -61,10 +61,10 @@ end
 --   hunger [number]: strength left, 0-100. at 0 she dies; changed here
 --   lit [boolean]: she is in somebody's light this frame; changed here
 --   eaten [number]: meals in this rite; changed here
---   nextin [number]: frames before more prey comes; changed here
---   notes [number]: how many notes she has found, saved
---   noted [boolean]: she has found a note in this game
 --   due [number]: meals before a carrier comes [optional] (nil=none); changed here
+--   nextin [number]: frames before more prey comes; changed here
+--   noted [boolean]: she has found a note in this game
+--   notes [number]: how many notes she has found, saved
 --   mode [number]: way to play, 1=all rites, 2=the last two
 function newhunt()
  newweb()
@@ -125,12 +125,12 @@ end
 -- returns: nothing
 -- callers: _update60
 -- globals:
---   rites [table]: the levels
 --   modes [table]: names of the ways to play
---   best [number]: highest rite finished, saved
+--   rites [table]: the levels
 --   notes [number]: how many notes she has found, saved
---   page [number]: the note on the screen; changed here
 --   mode [number]: way to play, 1=all rites, 2=the last two; changed here
+--   best [number]: highest rite finished, saved
+--   page [number]: the note on the screen; changed here
 function upd.title()
  if (best==#rites) mode=choose(mode,#modes)
  if pressed(20) then
@@ -163,11 +163,11 @@ end
 --   hunger [number]: strength left, 0-100. at 0 she dies; changed here
 --   lit [boolean]: she is in somebody's light this frame; changed here
 --   eaten [number]: meals in this rite
+--   due [number]: meals before a carrier comes [optional] (nil=none); changed here
 --   nextin [number]: frames before more prey comes; changed here
 --   rite [number]: current level
---   best [number]: highest rite finished, saved; changed here
 --   notes [number]: how many notes she has found, saved
---   due [number]: meals before a carrier comes [optional] (nil=none); changed here
+--   best [number]: highest rite finished, saved; changed here
 --   st [number]: frames spent on this screen
 function upd.hunt()
  local r,n=rites[rite],notes
@@ -215,8 +215,8 @@ end
 -- callers: _update60
 -- globals:
 --   story [table]: all notes
---   page [number]: the note on the screen; changed here
 --   mode [number]: way to play, 1=all rites, 2=the last two
+--   page [number]: the note on the screen; changed here
 function upd.note()
  if mode==3 then
   page=choose(page,#story)

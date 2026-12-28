@@ -8,22 +8,39 @@ local t={}
 for r in all(split(s,"\n")) do add(t,split(r,"|")) end
 return t
 end
-cw,ch=128,116
+for r in all(rows[[cw|128|width of the cavern
+ch|116|height. the strip below it shows hunger and silk
+hidespd|.75|walking speed
+silkspd|1.35|times this on her own silk
+striken|8|frames a strike lasts
+bitr|8|prey this close to a strike is caught
+restn|12|frames of standing still before she can feel the web
+notice|.07|how much of her is noticed per frame in light, 1=seen
+starve|.045|hunger lost per frame, of 100
+wavespd|1.7|speed of a vibration along silk
+fade|.993|strength it keeps per frame (0-1)
+pass|.8|strength it keeps at a knot (0-1)
+wearn|300|frames of struggling that break a strand
+glassr|24|a star glass burns her mouth while its light is larger than this
+mourners|3|how many mournful come at once, up to 4
+mournn|200|frames they stay at a grave
+bown|60|frames of that with their heads bowed, before they look around
+scan|.375|how far the vigil look to each side, as an angle
+scanspd|.005|how fast they turn their heads, per frame
+spyr|40|how far the unseen see her
+spyd|30|how far from her they stay once they have seen her
+hearr|100|how far the wielders hear a loud noise
+throwr|50|how far they can throw. for noises beyond, the phial falls short
+missr|11|how far off a phial can land at full range. less when closer
+flyn|30|frames a phial flies
+fusen|100|frames it lies there before it bursts
+blastr|60|how far the burst reaches
+blast|60|hunger lost to it, of 100
+burnr|18|silk this close to it burns]]) do _ENV[r[1]]=r[2] end
 gates=rows[[127|58
 64|0
 0|58
 64|115]]
-hidespd=.75
-silkspd=1.35
-striken=8
-bitr=8
-restn=12
-notice=.07
-starve=.045
-wavespd=1.7
-fade=.993
-pass=.8
-wearn=300
 kinds=rows[[25|.3|26
 22|.36|32
 0|.3|38
@@ -32,23 +49,7 @@ kinds=rows[[25|.3|26
 36|.34|36|.07
 26|.3|40
 42|.48|60]]
-glassr=24
-mourners=3
-mournn=200
-bown=60
-scan=.375
-scanspd=.005
-spyr=40
-spyd=30
-hearr=100
-throwr=50
-missr=11
-flyn=30
-fusen=100
-blastr=60
 wards=split"1,4"
-blast=60
-burnr=18
 rites=rows[[the pilgrims|1,1|5|2|their light makes them run.;wait at its edge, then strike.;;lay silk across their way,;rest a leg on it, and listen.
 the unseen|3,3,1|5|2|something small has come;wearing nothing but absence.;;my eyes are no use.;the web will show me where.
 the blades|2,2,1|6|2|these ones cut my lines,;and hunt what they can see.;;strike first.

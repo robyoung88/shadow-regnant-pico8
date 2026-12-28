@@ -22,12 +22,12 @@ end
 -- returns: nothing
 -- callers: _draw
 -- globals:
+--   modes [table]: names of the ways to play
 --   rites [table]: the levels
 --   numerals [table]: roman numerals
---   modes [table]: names of the ways to play
 --   gx [string]: x button glyph
---   best [number]: highest rite finished, saved
 --   mode [number]: way to play, 1=all rites, 2=the last two
+--   best [number]: highest rite finished, saved
 --   st [number]: frames spent on this screen
 function drw.title()
  sigil(64,44,44,2,t()/90)
@@ -46,13 +46,13 @@ end
 -- returns: nothing
 -- callers: _draw
 -- globals:
+--   story [table]: all notes
 --   rites [table]: the levels
 --   numerals [table]: roman numerals
---   story [table]: all notes
 --   gx [string]: x button glyph
 --   go [string]: o button glyph
---   rite [number]: current level
 --   woe [number]: how much harder the notes have made it, 0-3
+--   rite [number]: current level
 --   st [number]: frames spent on this screen
 function drw.rite()
  sigil(64,56,52,3,t()/120)
@@ -78,12 +78,12 @@ end
 -- returns: nothing
 -- callers: _draw
 -- globals:
---   numerals [table]: roman numerals
 --   story [table]: all notes
+--   numerals [table]: roman numerals
 --   gx [string]: x button glyph
 --   notes [number]: how many notes she has found, saved
---   page [number]: the note on the screen
 --   mode [number]: way to play, 1=all rites, 2=the last two
+--   page [number]: the note on the screen
 --   st [number]: frames spent on this screen
 function drw.note()
  drawash()

@@ -127,8 +127,8 @@ end
 --   she [she]: shelob
 --   preys [table]: list of prey in the cavern
 --   spyd [number]: how far from her they stay
---   notes [number]: how many notes she has found, saved
 --   woe [number]: how much harder the notes have made it, 0-3
+--   notes [number]: how many notes she has found, saved
 function stepprey(p)
  local kind=kinds[p.k]
  -- the light flickers. a star glass slowly swells and fades

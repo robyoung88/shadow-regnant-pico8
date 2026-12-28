@@ -22,28 +22,43 @@ function rows(s)
  return t
 end
 
+-- settings: name, value, meaning. one table of text is cheaper than many globals
+for r in all(rows[[cw|128|width of the cavern
+ch|116|height. the strip below it shows hunger and silk
+hidespd|.75|walking speed
+silkspd|1.35|times this on her own silk
+striken|8|frames a strike lasts
+bitr|8|prey this close to a strike is caught
+restn|12|frames of standing still before she can feel the web
+notice|.07|how much of her is noticed per frame in light, 1=seen
+starve|.045|hunger lost per frame, of 100
+wavespd|1.7|speed of a vibration along silk
+fade|.993|strength it keeps per frame (0-1)
+pass|.8|strength it keeps at a knot (0-1)
+wearn|300|frames of struggling that break a strand
+glassr|24|a star glass burns her mouth while its light is larger than this
+mourners|3|how many mournful come at once, up to 4
+mournn|200|frames they stay at a grave
+bown|60|frames of that with their heads bowed, before they look around
+scan|.375|how far the vigil look to each side, as an angle
+scanspd|.005|how fast they turn their heads, per frame
+spyr|40|how far the unseen see her
+spyd|30|how far from her they stay once they have seen her
+hearr|100|how far the wielders hear a loud noise
+throwr|50|how far they can throw. for noises beyond, the phial falls short
+missr|11|how far off a phial can land at full range. less when closer
+flyn|30|frames a phial flies
+fusen|100|frames it lies there before it bursts
+blastr|60|how far the burst reaches
+blast|60|hunger lost to it, of 100
+burnr|18|silk this close to it burns]]) do _ENV[r[1]]=r[2] end
+
 -- cavern ----------------------
-cw,ch=128,116 -- size. the strip below it shows hunger and silk
 -- where prey come in and go out: right, top, left, bottom, the way angles turn
 gates=rows[[127|58
 64|0
 0|58
 64|115]]
-
--- shelob ----------------------
-hidespd=.75   -- walking speed
-silkspd=1.35  -- times this on her own silk
-striken=8     -- frames a strike lasts
-bitr=8        -- prey this close to a strike is caught
-restn=12      -- frames of standing still before she can feel the web
-notice=.07    -- how much of her is noticed per frame in light, 1=seen
-starve=.045   -- hunger lost per frame, of 100
-
--- web -------------------------
-wavespd=1.7   -- speed of a vibration along silk
-fade=.993     -- strength it keeps per frame (0-1)
-pass=.8       -- strength it keeps at a knot (0-1)
-wearn=300     -- frames of struggling that break a strand
 
 -- prey, one row for each kind: 1 pilgrim, 2 blade, 3 unseen, 4 lightbearer,
 -- 5 mournful, 6 vigil, 7 wielder, 8 carrier of a note
@@ -59,23 +74,7 @@ kinds=rows[[25|.3|26
 36|.34|36|.07
 26|.3|40
 42|.48|60]]
-glassr=24     -- a star glass burns her mouth while its light is larger than this
-mourners=3    -- how many mournful come at once, up to 4
-mournn=200    -- frames they stay at a grave
-bown=60       -- frames of that with their heads bowed, before they look around
-scan=.375     -- how far the vigil look to each side, as an angle
-scanspd=.005  -- how fast they turn their heads, per frame
-spyr=40       -- how far the unseen see her
-spyd=30       -- how far from her they stay once they have seen her
-hearr=100     -- how far the wielders hear a loud noise
-throwr=50     -- how far they can throw. for noises beyond, the phial falls short
-missr=11      -- how far off a phial can land at full range. less when closer
-flyn=30       -- frames a phial flies
-fusen=100     -- frames it lies there before it bursts
-blastr=60     -- how far the burst reaches
 wards=split"1,4" -- kinds of prey that a wielder and a blade guard
-blast=60      -- hunger lost to it, of 100
-burnr=18      -- silk this close to it burns
 
 -- rites, the levels, one row each:
 --   1 [string]: name

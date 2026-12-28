@@ -5,9 +5,9 @@
 -- returns: nothing
 -- callers: pico-8, once at startup
 -- globals:
---   best [number]: highest rite finished, saved; changed here
 --   notes [number]: how many notes she has found, saved; changed here
 --   mode [number]: way to play, 1=all rites, 2=the last two; changed here
+--   best [number]: highest rite finished, saved; changed here
 function _init()
  cartdata("robyoung88_dotu_1")
  best,notes,mode=dget(0),dget(16),1

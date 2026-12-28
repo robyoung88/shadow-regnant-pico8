@@ -240,10 +240,10 @@ end
 --   hunger [number]: strength left, 0-100. at 0 she dies; changed here
 --   eaten [number]: meals in this rite; changed here
 --   total [number]: meals in this game; changed here
---   notes [number]: how many notes she has found, saved; changed here
 --   woe [number]: how much harder the notes have made it, 0-3
---   page [number]: the note on the screen; changed here
 --   noted [boolean]: she has found a note in this game; changed here
+--   notes [number]: how many notes she has found, saved; changed here
+--   page [number]: the note on the screen; changed here
 function swallow()
  local s=she
  hunger=min(100,hunger+kinds[s.meal.k][3]*(woe>2 and .6 or 1))
