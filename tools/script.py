@@ -40,7 +40,7 @@ CODE = [
 ]
 SECTIONS = {
     "title": "title screen and pause menu. the two lines of the title and the pause menu have "
-             "up to 16 letters, the two choices 21, the others 28",
+             "up to 16 letters, the three choices 21, the others 28",
     "help": "help before the first rite, up to 28 letters",
     "rites": "the rites: a name, and her words before the hunt. a line has up to 31 letters, "
              "and there is room for 9 lines, but only 6 in rite i",
@@ -71,7 +71,8 @@ def slots(files):
         assert len(found) == 1, f"{ctx}: found {len(found)} times in {f}.lua"
         out.append((sec, ctx, who, n, 1, found[0][2].replace('\\"', '"'), (f, a, b)))
     modes = re.search(r'(?m)^modes=split"(.*)"', files["config"])[1].split(",")
-    for i, ctx in enumerate(("title, choice of a whole game", "title, choice of the last two rites")):
+    for i, ctx in enumerate(("title, choice of a whole game", "title, choice of the last two rites",
+                             "title, choice of the notes")):
         out.append(("title", ctx, GAME, 21, 1, modes[i], ("modes", i)))
 
     def row(sec, ctx, who, n, lines, name, i, col):

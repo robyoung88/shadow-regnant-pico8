@@ -4,14 +4,19 @@
 -- args:
 --   s [string]: screen: title, rite, hunt, note, gift, dead or reign
 -- returns: nothing
--- callers: newgame, newhunt, upd.hunt, upd.note, offer, upd.gift, upd.dead,
---   upd.reign, _init
+-- callers: newgame, newhunt, upd.title, upd.hunt, upd.note, offer, upd.gift,
+--   upd.dead, upd.reign, _init
 -- globals:
+--   notes [number]: how many notes she has found, saved
+--   woe [number]: how much harder the notes have made it, 0-3; changed here
+--   mode [number]: way to play, 1=all rites, 2=the last two
 --   tune [number]: music pattern that was started last; changed here
 --   state [string]: current screen; changed here
 --   st [number]: frames spent on this screen; changed here
 function go_to(s)
  state,st=s,0
+ -- the notes make the last rites harder, until all of them are found
+ woe=mode==2 and notes\3%4 or 0
  -- the hunt only has the low half of the music, so that the web can be heard
  local n=s=="hunt" and 4 or 0
  if (n!=tune) music(n,900,3) tune=n
@@ -31,13 +36,13 @@ end
 --   hunger [number]: strength left, 0-100. at 0 she dies; changed here
 --   total [number]: meals in this game; changed here
 --   rite [number]: current level; changed here
---   noted [number]: rite in which she last found one, 0=none; changed here
+--   noted [boolean]: she has found a note in this game; changed here
 --   mode [number]: way to play, 1=all rites, 2=the last two
 function newgame()
  have={}
  for i,g in ipairs(gifts) do have[g[4]]=mode==2 and dget(i) or 0 end
  hunger,rite,total=100,mode==2 and #rites-1 or 1,0
- noted=0
+ noted=false
  go_to("rite")
 end
 
@@ -57,9 +62,8 @@ end
 --   lit [boolean]: she is in somebody's light this frame; changed here
 --   eaten [number]: meals in this rite; changed here
 --   nextin [number]: frames before more prey comes; changed here
---   rite [number]: current level
 --   notes [number]: how many notes she has found, saved
---   noted [number]: rite in which she last found one, 0=none
+--   noted [boolean]: she has found a note in this game
 --   due [number]: meals before a carrier comes [optional] (nil=none); changed here
 --   mode [number]: way to play, 1=all rites, 2=the last two
 function newhunt()
@@ -82,9 +86,9 @@ function newhunt()
  end
  hunger=max(hunger,75)
  eaten,nextin,lit=0,60,false
- -- the next note comes after 2-5 meals, once in each of the last rites. after it is
- -- eaten, dying does not bring another
- due=mode==2 and noted!=rite and notes<#story and 2+flr(rnd(4))
+ -- the next note comes after 2-5 meals, in each of the last rites until she has eaten
+ -- one. there is only one to find each time they are played
+ due=mode==2 and not noted and notes<#story and 2+flr(rnd(4))
  go_to("hunt")
 end
 
@@ -101,6 +105,20 @@ function pressed(n)
  if (btnp(5) and st>n) sfx(1,3) return true
 end
 
+-- change a number with left and right, with a sound
+-- args:
+--   v [number]: the number
+--   n [number]: how high it can go. the lowest is 1
+-- returns: [number]: the new number
+-- callers: upd.title, upd.note, upd.gift
+-- globals: none
+function choose(v,n)
+ local o=v
+ v=mid(1,v+tonum(btnp(1))-tonum(btnp(0)),n)
+ if (o!=v) sfx(0,3)
+ return v
+end
+
 -- title: choose a way to play, if the last rite has been finished, and wait for a
 -- button
 -- args: none
@@ -108,11 +126,17 @@ end
 -- callers: _update60
 -- globals:
 --   rites [table]: the levels
+--   modes [table]: names of the ways to play
 --   best [number]: highest rite finished, saved
+--   notes [number]: how many notes she has found, saved
+--   page [number]: the note on the screen; changed here
 --   mode [number]: way to play, 1=all rites, 2=the last two; changed here
 function upd.title()
- if (best==#rites and (btnp(0) or btnp(1))) mode=3-mode sfx(0,3)
- if (pressed(20)) newgame()
+ if (best==#rites) mode=choose(mode,#modes)
+ if pressed(20) then
+  if mode==3 then page=max(1,notes) go_to("note")
+  else newgame() end
+ end
 end
 
 -- words before a rite: wait for a button
@@ -185,13 +209,19 @@ function upd.hunt()
  end
 end
 
--- a note: the hunt waits until it is read
+-- a note: the hunt waits until it is read. from the title, left and right turn pages
 -- args: none
 -- returns: nothing
 -- callers: _update60
--- globals: none
+-- globals:
+--   story [table]: all notes
+--   page [number]: the note on the screen; changed here
+--   mode [number]: way to play, 1=all rites, 2=the last two
 function upd.note()
- if (pressed(60)) go_to("hunt")
+ if mode==3 then
+  page=choose(page,#story)
+  if (pressed(10)) go_to("title")
+ elseif pressed(60) then go_to("hunt") end
 end
 
 -- pick three gifts to choose from
@@ -228,11 +258,7 @@ end
 --   choice [table]: the three gifts on offer; changed here
 --   pick [number]: selected gift, 1-3; changed here
 function upd.gift()
- local o=pick
- if (btnp(0)) pick-=1
- if (btnp(1)) pick+=1
- pick=mid(1,pick,3)
- if (o!=pick) sfx(0,3)
+ pick=choose(pick,3)
  if pressed(30) then
   have[choice[pick][4]]+=1
   rite+=1

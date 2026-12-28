@@ -48,9 +48,11 @@ end
 -- globals:
 --   rites [table]: the levels
 --   numerals [table]: roman numerals
+--   story [table]: all notes
 --   gx [string]: x button glyph
 --   go [string]: o button glyph
 --   rite [number]: current level
+--   woe [number]: how much harder the notes have made it, 0-3
 --   st [number]: frames spent on this screen
 function drw.rite()
  sigil(64,56,52,3,t()/120)
@@ -66,10 +68,12 @@ function drw.rite()
   center(go.." start and end a line of silk",94,13)
   center(gx.." strike",102,13)
  end
+ -- her answers to the notes that made this harder
+ for i=1,woe do center(story[i*3][2],82+i*8,13) end
  center(gx,118,st%80<56 and 8 or 2)
 end
 
--- draw the note that was found last, and what she thinks of it
+-- draw a note, and what she thinks of it. one that is not found yet is an empty page
 -- args: none
 -- returns: nothing
 -- callers: _draw
@@ -78,19 +82,21 @@ end
 --   story [table]: all notes
 --   gx [string]: x button glyph
 --   notes [number]: how many notes she has found, saved
+--   page [number]: the note on the screen
+--   mode [number]: way to play, 1=all rites, 2=the last two
 --   st [number]: frames spent on this screen
 function drw.note()
  drawash()
- center("\^t"..numerals[notes],8,10)
- rectfill(1,22,126,82,6)
+ center("\^t"..numerals[page],8,10)
+ if (page<=notes) rectfill(1,22,126,82,6)
  rect(3,24,124,80,5)
+ if (mode==3) center("\139 \145  "..gx,118,7)
+ if (page>notes) return
  -- in the middle of the page, however many lines there are
- local w=split(story[notes][1],";")
+ local w=split(story[page][1],";")
  for i,l in ipairs(w) do center(l,46-#w*4+i*8,0) end
- if st>60 then
-  center(story[notes][2],94,8)
-  center(gx,118,7)
- end
+ if (st>60 or mode==3) center(story[page][2],94,8)
+ if (st>60 and mode==2) center(gx,118,7)
 end
 
 -- draw the choice of gifts as three cards

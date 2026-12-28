@@ -99,13 +99,15 @@ the envelopment|2,4,5,6,7,7,9,9|10|3|no more hiding what i am.;;feed, until the 
 numerals=split"i,ii,iii,iv,v,vi,vii,viii,ix,x,xi,xii"
 
 -- ways to play, chosen on the title once the last rite has been finished:
--- 1 all rites, 2 the last two again
-modes=split"a new hunger,the last rites"
+-- 1 all rites, 2 the last two again, 3 read the notes
+modes=split"a new hunger,the last rites,grave goods"
 
 -- notes, one row each, found in this order. their carriers only come when the last
 -- rites are played again:
 --   1 [string]: what the carrier wrote, with ; between lines. 6 lines of 29 letters
 --   2 [string]: what she thinks of it
+-- the third, sixth and ninth each make the last rites harder: wider lights, eyes that
+-- notice her sooner, and meals that still less. the twelfth ends that, unexplained
 story=rows[[he was lost in the utter dark;where bravery fears to tread.;;he must be saved.|my dark.
 something dwells in the dark.;it is hungry.;it sees the light;and hunts it.;;he must be saved.|they have forgotten my name.
 we know where he is not.;he may have fallen;or been taken by the dark.;;he must be saved.|all dark is mine.

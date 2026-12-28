@@ -4,7 +4,7 @@
 (please avoid these signs inside the text: | ; \ and curly brackets. capitals do not matter, as the game has only one kind of letter.)
 
 
-(----- title screen and pause menu. the two lines of the title and the pause menu have up to 16 letters, the two choices 21, the others 28 -----)
+(----- title screen and pause menu. the two lines of the title and the pause menu have up to 16 letters, the three choices 21, the others 28 -----)
 
 Title, first line [game]: daughter
 
@@ -19,6 +19,8 @@ Pause menu, back to the title [game]: leave the dark
 Title, choice of a whole game [game]: a new hunger
 
 Title, choice of the last two rites [game]: the last rites
+
+Title, choice of the notes [game]: grave goods
 
 
 (----- help before the first rite, up to 28 letters -----)

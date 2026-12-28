@@ -60,7 +60,7 @@ the phials|7,7,1|6|3|two guard another. one hunts,;one throws a star at any nois
 the encroaching|1,2,4,5,6,7,7,9,9|8|3|they come together now.;;one scream will scatter them.
 the envelopment|2,4,5,6,7,7,9,9|10|3|no more hiding what i am.;;feed, until the dark;has only my name.]]
 numerals=split"i,ii,iii,iv,v,vi,vii,viii,ix,x,xi,xii"
-modes=split"a new hunger,the last rites"
+modes=split"a new hunger,the last rites,grave goods"
 story=rows[[he was lost in the utter dark;where bravery fears to tread.;;he must be saved.|my dark.
 something dwells in the dark.;it is hungry.;it sees the light;and hunts it.;;he must be saved.|they have forgotten my name.
 we know where he is not.;he may have fallen;or been taken by the dark.;;he must be saved.|all dark is mine.
@@ -340,10 +340,10 @@ sfx(5,3)
 end
 function swallow()
 local s=she
-hunger=min(100,hunger+kinds[s.meal.k][3])
+hunger=min(100,hunger+kinds[s.meal.k][3]*(woe>2 and .6 or 1))
 eaten+=1
 total+=1
-if (s.meal.k==8) notes+=1 noted=rite dset(16,notes)
+if (s.meal.k==8) notes+=1 noted,page=true,notes dset(16,notes)
 s.st,s.meal,s.cool="prowl",nil,10
 end
 function feel()
@@ -423,6 +423,7 @@ function stepprey(p)
 local kind=kinds[p.k]
 p.r=kind[1]
 if (p.k==7 and not p.phial) p.r=13
+if (woe>0 and p.k%4>0) p.r*=1.15
 if (p.r>0) p.r+=p.k==4 and sin(t()/5)*12 or sin(t()*1.7+p.step/9)
 if p.mourn>0 and p.st=="walk" then
 p.mourn-=1
@@ -465,6 +466,14 @@ local o={x=she.x+cos(a)*spyd,y=she.y+sin(a)*spyd}
 confine(o,6)
 goal,keep={o.x,o.y},true
 v*=1.7
+end
+if p.k==8 and notes>8 then
+local s=p.st=="flee" and -1 or max(0,sin(t()/3))
+local o={x=p.x+(she.x-p.x)*s,y=p.y+(she.y-p.y)*s}
+confine(o,6)
+goal,keep={o.x,o.y},true
+p.tm=(p.tm or 0)-1
+if (p.tm<=0) p.st="walk"
 end
 v*=tangle(p)
 local dx,dy,d=toward(p,goal[1],goal[2])
@@ -540,7 +549,7 @@ end
 elseif shines(p,she) and not blocked(p) then
 lit=true
 if (p.k==4 and t()*8%1<.12) wound(1)
-she.seen+=notice*(p.k==8 and 2 or 1)/(1+have.shroud*.6)
+she.seen+=notice*(p.k==8 and 2 or woe>1 and 1.5 or 1)/(1+have.shroud*.6)
 if she.seen>=1 then
 if (p.st=="walk") sfx(6,3)
 alarm(p)
@@ -572,7 +581,7 @@ if p.k==2 then
 p.st,p.tm="hunt",200
 return
 end
-p.st="flee"
+p.st,p.tm="flee",60
 if (p.mate) alarm(p.mate)
 local near=999
 for g in all(gates) do
@@ -639,6 +648,7 @@ end
 end
 function go_to(s)
 state,st=s,0
+woe=mode==2 and notes\3%4 or 0
 local n=s=="hunt" and 4 or 0
 if (n!=tune) music(n,900,3) tune=n
 end
@@ -646,7 +656,7 @@ function newgame()
 have={}
 for i,g in ipairs(gifts) do have[g[4]]=mode==2 and dget(i) or 0 end
 hunger,rite,total=100,mode==2 and #rites-1 or 1,0
-noted=0
+noted=false
 go_to("rite")
 end
 function newhunt()
@@ -666,16 +676,25 @@ fx,fy=x,y
 end
 hunger=max(hunger,75)
 eaten,nextin,lit=0,60,false
-due=mode==2 and noted!=rite and notes<#story and 2+flr(rnd(4))
+due=mode==2 and not noted and notes<#story and 2+flr(rnd(4))
 go_to("hunt")
 end
 upd,drw={},{}
 function pressed(n)
 if (btnp(5) and st>n) sfx(1,3) return true
 end
+function choose(v,n)
+local o=v
+v=mid(1,v+tonum(btnp(1))-tonum(btnp(0)),n)
+if (o!=v) sfx(0,3)
+return v
+end
 function upd.title()
-if (best==#rites and (btnp(0) or btnp(1))) mode=3-mode sfx(0,3)
-if (pressed(20)) newgame()
+if (best==#rites) mode=choose(mode,#modes)
+if pressed(20) then
+if mode==3 then page=max(1,notes) go_to("note")
+else newgame() end
+end
 end
 function upd.rite()
 if (pressed(20)) newhunt()
@@ -716,7 +735,10 @@ else offer() end
 end
 end
 function upd.note()
-if (pressed(60)) go_to("hunt")
+if mode==3 then
+page=choose(page,#story)
+if (pressed(10)) go_to("title")
+elseif pressed(60) then go_to("hunt") end
 end
 function offer()
 local all6={}
@@ -730,11 +752,7 @@ end
 go_to("gift")
 end
 function upd.gift()
-local o=pick
-if (btnp(0)) pick-=1
-if (btnp(1)) pick+=1
-pick=mid(1,pick,3)
-if (o!=pick) sfx(0,3)
+pick=choose(pick,3)
 if pressed(30) then
 have[choice[pick][4]]+=1
 rite+=1
@@ -1049,19 +1067,20 @@ if rite==1 then
 center(go.." start and end a line of silk",94,13)
 center(gx.." strike",102,13)
 end
+for i=1,woe do center(story[i*3][2],82+i*8,13) end
 center(gx,118,st%80<56 and 8 or 2)
 end
 function drw.note()
 drawash()
-center("\^t"..numerals[notes],8,10)
-rectfill(1,22,126,82,6)
+center("\^t"..numerals[page],8,10)
+if (page<=notes) rectfill(1,22,126,82,6)
 rect(3,24,124,80,5)
-local w=split(story[notes][1],";")
+if (mode==3) center("\139 \145  "..gx,118,7)
+if (page>notes) return
+local w=split(story[page][1],";")
 for i,l in ipairs(w) do center(l,46-#w*4+i*8,0) end
-if st>60 then
-center(story[notes][2],94,8)
-center(gx,118,7)
-end
+if (st>60 or mode==3) center(story[page][2],94,8)
+if (st>60 and mode==2) center(gx,118,7)
 end
 function drw.gift()
 drawash()

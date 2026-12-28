@@ -24,6 +24,8 @@ function openselect()
  go_to("select")
 end
 menuitem(2,"level select",openselect)
+-- jump ahead in the story: 0, 3, 6, 9 or 12 notes
+menuitem(3,"three more notes",function() notes=(notes\3*3+3)%15 end)
 
 -- level select: up and down to choose, x to start, o to go back
 --
@@ -63,7 +65,6 @@ end
 -- callers: _draw
 -- globals:
 --   rites [table]: the levels
---   numerals [table]: roman numerals
 --   gx [string]: x button glyph
 --   go [string]: o button glyph
 --   sel [number]: selected rite
@@ -71,10 +72,7 @@ function drw.select()
  drawash()
  center("\^tchoose a rite",8,7)
  for i,r in ipairs(rites) do
-  local on,y=i==sel,18+i*9
-  if (on) rectfill(14,y-2,113,y+6,2)
-  print(numerals[i],20,y,on and 10 or 8)
-  print(r[1],44,y,on and 7 or 5)
+  center(r[1],18+i*9,i==sel and 7 or 5)
  end
  center(gx.." begin   "..go.." back",114,13)
 end

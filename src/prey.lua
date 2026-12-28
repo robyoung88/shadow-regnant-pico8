@@ -6,7 +6,8 @@
 --   k [number]: kind, see kinds
 --   x,y [number]: place
 --   st [string]: what it is doing: walk, flee or hunt (blades only)
---   tm [number]: frames left of hunting [optional] (nil)
+--   tm [number]: frames left of hunting, or of fear for the last carriers [optional]
+--     (nil)
 --   path [table]: list of places {x,y,grave} to go to. it leaves at the last one
 --   mourn [number]: frames left of standing at a grave (0)
 --   walk [number]: distance from gate to grave, for the mournful [optional] (nil)
@@ -126,12 +127,16 @@ end
 --   she [she]: shelob
 --   preys [table]: list of prey in the cavern
 --   spyd [number]: how far from her they stay
+--   notes [number]: how many notes she has found, saved
+--   woe [number]: how much harder the notes have made it, 0-3
 function stepprey(p)
  local kind=kinds[p.k]
  -- the light flickers. a star glass slowly swells and fades
  p.r=kind[1]
  -- only an ember is left without the phial
  if (p.k==7 and not p.phial) p.r=13
+ -- not a star glass or the carrier of a note, which are hard enough
+ if (woe>0 and p.k%4>0) p.r*=1.15
  if (p.r>0) p.r+=p.k==4 and sin(t()/5)*12 or sin(t()*1.7+p.step/9)
  if p.mourn>0 and p.st=="walk" then
   -- head bowed to the grave first, then one slow look all around
@@ -179,6 +184,16 @@ function stepprey(p)
   confine(o,6)
   goal,keep={o.x,o.y},true
   v*=1.7
+ end
+ -- the last three carriers never go back. they come to her, a few steps at a time. in
+ -- fear they shrink back from her, but not for long
+ if p.k==8 and notes>8 then
+  local s=p.st=="flee" and -1 or max(0,sin(t()/3))
+  local o={x=p.x+(she.x-p.x)*s,y=p.y+(she.y-p.y)*s}
+  confine(o,6)
+  goal,keep={o.x,o.y},true
+  p.tm=(p.tm or 0)-1
+  if (p.tm<=0) p.st="walk"
  end
  v*=tangle(p)
  local dx,dy,d=toward(p,goal[1],goal[2])
@@ -289,6 +304,7 @@ end
 --   spyr [number]: how far the unseen see her
 --   have [table]: how many she has of each gift, by key
 --   lit [boolean]: she is in somebody's light this frame; changed here
+--   woe [number]: how much harder the notes have made it, 0-3
 function watch(p)
  if (she.st!="prowl") return
  local d=dist(p,she.x,she.y)
@@ -305,7 +321,7 @@ function watch(p)
   lit=true
   if (p.k==4 and t()*8%1<.12) wound(1)
   -- the carrier of a note is on its guard
-  she.seen+=notice*(p.k==8 and 2 or 1)/(1+have.shroud*.6)
+  she.seen+=notice*(p.k==8 and 2 or woe>1 and 1.5 or 1)/(1+have.shroud*.6)
   if she.seen>=1 then
    if (p.st=="walk") sfx(6,3)
    alarm(p)
@@ -370,7 +386,7 @@ function alarm(p)
   p.st,p.tm="hunt",200
   return
  end
- p.st="flee"
+ p.st,p.tm="flee",60
  -- the vigil run together
  if (p.mate) alarm(p.mate)
  local near=999
