@@ -73,13 +73,13 @@ function mourners_in()
   local o={x=g[1]+cos(a)*9,y=g[2]+sin(a)*9}
   confine(o,4)
   q.path={gate,{o.x,o.y,g},gates[(n+3)%4+1]}
-  q.walk=dist(gate[1],gate[2],o.x,o.y)
+  q.walk=dist(o,gate[1],gate[2])
   far=max(far,q.walk)
   add(group,q)
  end
  for q in all(group) do
   local gate=q.path[1]
-  local dx,dy=toward(64,58,gate[1],gate[2])
+  local dx,dy=toward({x=64,y=58},gate[1],gate[2])
   q.x,q.y=gate[1]+dx*(far-q.walk),gate[2]+dy*(far-q.walk)
   q.h=atan2(-dx,-dy)
   add(preys,q)
@@ -127,7 +127,7 @@ end
 function stepprey(p)
  local kind=kinds[p.k]
  -- the light flickers. a star glass slowly swells and fades
- p.r=kind.r
+ p.r=kind[1]
  -- only an ember is left without the phial
  if (p.k==7 and not p.phial) p.r=13
  if (p.r>0) p.r+=p.k==4 and sin(t()/5)*12 or sin(t()*1.7+p.step/9)
@@ -143,7 +143,7 @@ function stepprey(p)
   watch(p)
   return
  end
- local v=kind.spd
+ local v=kind[2]
  -- keep: it goes on when it gets there, and does not turn to its next place
  local goal,keep=p.path[1]
  if p.st=="flee" then
@@ -153,7 +153,7 @@ function stepprey(p)
   goal,keep={she.x,she.y},true
   p.tm-=1
   if (p.tm<=0) p.st="walk"
-  if dist(p.x,p.y,she.x,she.y)<9 and she.st=="prowl" then
+  if dist(p,she.x,she.y)<9 and she.st=="prowl" then
    wound(18)
    p.st="flee"
   end
@@ -167,7 +167,7 @@ function stepprey(p)
   goal={m.x-sin(m.h)*p.side,m.y+cos(m.h)*p.side}
   v*=1.6
   keep=true
- elseif m and p.st=="walk" and dist(p.x,p.y,m.x,m.y)>18 then
+ elseif m and p.st=="walk" and dist(p,m.x,m.y)>18 then
   v*=.3
  end
  -- an unseen that has found her keeps its distance, swaying from side to side
@@ -179,7 +179,7 @@ function stepprey(p)
   v*=1.7
  end
  v*=tangle(p)
- local dx,dy,d=toward(p.x,p.y,goal[1],goal[2])
+ local dx,dy,d=toward(p,goal[1],goal[2])
  v=min(v,d)
  if d<4 and not keep then
   deli(p.path,1)
@@ -190,7 +190,7 @@ function stepprey(p)
  end
  -- go round pillars that are in the way, but not those behind the goal
  for q in all(pillars) do
-  local qx,qy,qd=toward(p.x,p.y,q.x,q.y)
+  local qx,qy,qd=toward(p,q.x,q.y)
   if qd<q.r+9 and qd<d and qx*dx+qy*dy>.3 then
    local side=sgn(qx*dy-qy*dx)
    dx,dy=dx*.4-qy*side,dy*.4+qx*side
@@ -203,7 +203,7 @@ function stepprey(p)
  gaze(p)
  if (abs(dx)>.2) p.flip=dx<0
  for q in all(pillars) do
-  local qx,qy,qd=toward(q.x,q.y,p.x,p.y)
+  local qx,qy,qd=toward(q,p.x,p.y)
   if (qd<q.r+3) p.x,p.y=q.x+qx*(q.r+3),q.y+qy*(q.r+3)
  end
  watch(p)
@@ -225,7 +225,7 @@ end
 function gaze(p)
  if p.k==6 then
   p.look+=mid(-scanspd,p.aim-p.look,scanspd)
-  local w=scan-kinds[6].w
+  local w=scan-kinds[6][4]
   if (p.look==p.aim) p.aim=rnd(w*2)-w
  end
  p.a=p.h+p.look
@@ -251,7 +251,7 @@ end
 -- globals:
 --   wearn [number]: frames of struggling that break a strand
 function tangle(p)
- local s,pos=strandat(p.x,p.y,3)
+ local s,pos=strandat(p,3)
  p.buzz=max(0,p.buzz-1)
  if not s then
   p.on=nil
@@ -289,24 +289,24 @@ end
 --   lit [boolean]: she is in somebody's light this frame; changed here
 function watch(p)
  if (she.st!="prowl") return
- local d=dist(p.x,p.y,she.x,she.y)
+ local d=dist(p,she.x,she.y)
  if p.k==3 then
   -- no light, but it sees in the dark, and hears her when she walks too close
   if (d<15 and she.still==0) alarm(p)
   if (d>70) p.spy=nil
-  if d<spyr and p.st=="walk" and not blocked(p.x,p.y,she.x,she.y) then
+  if d<spyr and p.st=="walk" and not blocked(p) then
    p.spy=true
    she.pale+=.05
    if (she.pale>=1) betray()
   end
- elseif shines(p,she.x,she.y) and not blocked(p.x,p.y,she.x,she.y) then
+ elseif shines(p,she) and not blocked(p) then
   lit=true
   if (p.k==4 and t()*8%1<.12) wound(1)
   she.seen+=notice/(1+have.shroud*.6)
   if she.seen>=1 then
    if (p.st=="walk") sfx(6,3)
    alarm(p)
-   scare(p.x,p.y,30)
+   scare(p,30)
   end
  end
 end
@@ -324,7 +324,7 @@ end
 function betray()
  for q in all(preys) do
   if q.phial then
-   hurl(q,she.x,she.y)
+   hurl(q,she)
   elseif q.k==2 and q.st!="flee" then
    if (q.st=="walk") sfx(14,3)
    q.st,q.tm="hunt",90
@@ -335,18 +335,18 @@ end
 -- check whether the light of prey falls on a point, if no pillar is in the way
 -- args:
 --   p [prey]: who carries the light, only read
---   x,y [number]: point
+--   o [table]: point, anything with x,y
 -- returns: [boolean]: true if it does
 -- callers: watch, inlight
 -- globals:
 --   kinds [table]: kinds of prey
-function shines(p,x,y)
+function shines(p,o)
  -- most points are far away: rule those out first, as this runs very often
- local r=p.r
+ local x,y,r=o.x,o.y,p.r
  if (abs(p.x-x)>=r or abs(p.y-y)>=r) return false
- local w=kinds[p.k].w
+ local w=kinds[p.k][4]
  -- a hood only lets it out in front
- return dist(p.x,p.y,x,y)<r and
+ return dist(p,x,y)<r and
   (not w or abs(angdiff(atan2(x-p.x,y-p.y),p.a))<w)
 end
 
@@ -361,7 +361,7 @@ end
 --   gates [table]: places {x,y} where prey come and go
 --   she [she]: shelob
 function alarm(p)
- if (p.phial) hurl(p,she.x,she.y) return
+ if (p.phial) hurl(p,she) return
  if (p.st!="walk") return
  if p.k==2 then
   p.st,p.tm="hunt",200
@@ -372,44 +372,44 @@ function alarm(p)
  if (p.mate) alarm(p.mate)
  local near=999
  for g in all(gates) do
-  local d=dist(p.x,p.y,g[1],g[2])
+  local d=dist(p,g[1],g[2])
   if (d<near) near,p.path=d,{g}
  end
 end
 
 -- make a loud noise: it frightens all prey around it, and wielders throw at it
 -- args:
---   x,y [number]: place
+--   o [table]: place, anything with x,y
 --   r [number]: how far it frightens. wielders hear it from further away
 -- returns: nothing
 -- callers: stepstrike, bite, watch, stepphial
 -- globals:
 --   preys [table]: list of prey in the cavern
 --   hearr [number]: how far the wielders hear
-function scare(x,y,r)
+function scare(o,r)
  for p in all(preys) do
-  local d=dist(p.x,p.y,x,y)
+  local d=dist(p,o.x,o.y)
   if p.phial then
-   if (d<hearr) hurl(p,x,y)
+   if (d<hearr) hurl(p,o)
   elseif d<r then
    alarm(p)
   end
  end
 end
 
--- check whether a pillar stands between two points
+-- check whether a pillar stands between a point and shelob
 -- args:
---   ax,ay [number]: first point
---   bx,by [number]: second point
+--   o [table]: first point, anything with x,y
 -- returns: [boolean]: true if one does, otherwise nil
 -- callers: watch, stepphial
 -- globals:
 --   pillars [table]: list of pillars
-function blocked(ax,ay,bx,by)
- local dx,dy,d=toward(ax,ay,bx,by)
+--   she [she]: shelob
+function blocked(o)
+ local dx,dy,d=toward(o,she.x,she.y)
  for p in all(pillars) do
-  local n=mid(0,(p.x-ax)*dx+(p.y-ay)*dy,d)
-  if (dist(ax+dx*n,ay+dy*n,p.x,p.y)<p.r-1) return true
+  local n=mid(0,(p.x-o.x)*dx+(p.y-o.y)*dy,d)
+  if (dist(p,o.x+dx*n,o.y+dy*n)<p.r-1) return true
  end
 end
 
@@ -427,7 +427,7 @@ end
 --
 -- args:
 --   p [prey]: the wielder
---   x,y [number]: where the noise was
+--   q [table]: where the noise was, anything with x,y
 -- returns: nothing; changes p in place: phial,mate,path
 -- callers: betray, alarm, scare
 -- globals:
@@ -437,9 +437,9 @@ end
 --   fusen [number]: frames it lies before it bursts
 --   blastr [number]: how far the burst reaches
 --   phials [table]: list of thrown phials, see hurl
-function hurl(p,x,y)
- local dx,dy,d=toward(p.x,p.y,x,y)
- local o={x=x,y=y}
+function hurl(p,q)
+ local dx,dy,d=toward(p,q.x,q.y)
+ local o={x=q.x,y=q.y}
  confine(o,4)
  p.phial,p.mate,p.path=false,nil,{{o.x,o.y},p.path[#p.path]}
  d=min(d,throwr)
@@ -474,20 +474,20 @@ function stepphial(o)
   o.rows,tape=tape
  elseif o.n==0 then
   sfx(13,2)
-  burst(o.x,o.y,30)
+  burst(o,30)
   local s=she
   -- two that burst together only hurt her once
-  if s.hurt<21 and dist(o.x,o.y,s.x,s.y)<blastr and not blocked(o.x,o.y,s.x,s.y) then
+  if s.hurt<21 and dist(o,s.x,s.y)<blastr and not blocked(o) then
    wound(blast)
    s.hurt=21
   end
   for i=1,9 do
-   local s=strandat(o.x,o.y,burnr)
+   local s=strandat(o,burnr)
    if (s) cut(s)
   end
   relabel()
   -- it frightens nobody, but other wielders throw at it
-  scare(o.x,o.y,0)
+  scare(o,0)
  elseif o.n<-14 then
   del(phials,o)
  elseif o.n>0 and o.n<fusen and o.n%(o.n>45 and 20 or 8)==0 then

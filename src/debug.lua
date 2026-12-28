@@ -64,12 +64,12 @@ end
 --   sel [number]: selected rite
 function drw.select()
  drawash()
- center("\^tchoose a rite",64,8,7)
+ center("\^tchoose a rite",8,7)
  for i,r in ipairs(rites) do
   local on,y=i==sel,18+i*9
   if (on) rectfill(14,y-2,113,y+6,2)
   print(numerals[i],20,y,on and 10 or 8)
   print(r[1],44,y,on and 7 or 5)
  end
- center(gx.." begin   "..go.." back",64,114,13)
+ center(gx.." begin   "..go.." back",114,13)
 end

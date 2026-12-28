@@ -66,7 +66,7 @@ function stepfeet(s)
    f.y+=(y-f.y)/f.k
    f.k-=1
   else
-   local far=dist(f.x,f.y,x,y)
+   local far=dist(f,x,y)
    -- neighbours take turns, unless one is left far behind
    local o=s.feet[i%4==0 and i-1 or i+1]
    if (far>5 and o.k==0 or far>9) f.k=5
@@ -112,7 +112,7 @@ function stepshe()
    if (dx!=0 and dy!=0) dx*=.707 dy*=.707
    s.dx,s.dy,s.still=dx,dy,0
    local v=hidespd+have.haste*.15
-   if (strandat(s.x,s.y,5)) v*=silkspd
+   if (strandat(s,5)) v*=silkspd
    s.x+=dx*v
    s.y+=dy*v
    confine(s,5)
@@ -136,7 +136,7 @@ end
 function spin()
  local s=she
  if s.spin then
-  if (dist(s.spin.x,s.spin.y,s.x,s.y)>8) lay(s.spin.x,s.spin.y,s.x,s.y)
+  if (dist(s.spin,s.x,s.y)>8) lay(s.spin.x,s.spin.y,s.x,s.y)
   s.spin=nil
  else
   s.spin={x=s.x,y=s.y}
@@ -157,7 +157,7 @@ function strike()
  local s=she
  local near=range()+bitr
  for p in all(preys) do
-  local dx,dy,d=toward(s.x,s.y,p.x,p.y)
+  local dx,dy,d=toward(s,p.x,p.y)
   -- the unseen are left out: for those she has to aim herself. she does not leap
   -- at a bright star glass unless she faces it
   if p.k!=3 and not bright(p) and d<near and dx*s.dx+dy*s.dy>.5 then
@@ -187,16 +187,16 @@ function stepstrike()
  s.y+=s.dy*range()/striken
  confine(s,5)
  for p in all(preys) do
-  if dist(s.x,s.y,p.x,p.y)<bitr then
+  if dist(s,p.x,p.y)<bitr then
    if bright(p) then
     -- it throws her back
-    burst(p.x,p.y,12)
+    burst(p,12)
     s.x-=s.dx*14
     s.y-=s.dy*14
     confine(s,5)
     s.st,s.cool="prowl",60
     wound(20)
-    scare(p.x,p.y,34)
+    scare(p,34)
    else
     bite(p)
    end
@@ -206,7 +206,7 @@ function stepstrike()
  s.tm-=1
  if s.tm<=0 then
   s.st,s.cool="prowl",45
-  scare(s.x,s.y,34)
+  scare(s,34)
  end
 end
 
@@ -224,9 +224,9 @@ function bite(p)
  -- a grave, for the mournful to find
  add(graves,{p.x,p.y})
  she.st,she.tm,she.meal,she.seen="feed",50,p,0
- burst(p.x,p.y,24)
+ burst(p,24)
  -- whoever sees it happen runs
- scare(p.x,p.y,30)
+ scare(p,30)
  sfx(5,3)
 end
 
@@ -242,7 +242,7 @@ end
 --   total [number]: meals in this game; changed here
 function swallow()
  local s=she
- hunger=min(100,hunger+kinds[s.meal.k].food)
+ hunger=min(100,hunger+kinds[s.meal.k][3])
  eaten+=1
  total+=1
  s.st,s.meal,s.cool="prowl",nil,10
@@ -265,34 +265,24 @@ function feel()
  local s=she
  s.felt=nil
  if (s.st!="prowl" or s.still<restn and have.tremor==0) return
- local on=strandat(s.x,s.y,6)
+ local on=strandat(s,6)
  for f in all(s.feet) do
-  on=on or strandat(f.x,f.y,3)
+  on=on or strandat(f,3)
  end
  if (not on) return
  s.felt=on.a.comp
  for p in all(pulses) do
-  local x,y=pulseat(p)
+  local q=p.s
+  local x,y=q.a.x+q.ux*p.pos,q.a.y+q.uy*p.pos
   for f in all(s.feet) do
    -- most are far away: rule those out first
-   if abs(f.x-x)<4 and p.s.a.comp==s.felt and f.glow<8 and dist(f.x,f.y,x,y)<4 then
+   if abs(f.x-x)<4 and q.a.comp==s.felt and f.glow<8 and dist(f,x,y)<4 then
     f.glow=16
     -- a strong one sounds different from a faint one
     sfx(p.amp>.45 and 3 or 2,2)
    end
   end
  end
-end
-
--- find where a vibration is
--- args:
---   p [pulse]: the vibration
--- returns: [number],[number]: place x,y
--- callers: feel
--- globals: none
-function pulseat(p)
- local s=p.s
- return s.a.x+s.ux*p.pos,s.a.y+s.uy*p.pos
 end
 
 -- wound her: it costs strength, so she gets hungrier

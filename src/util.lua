@@ -4,30 +4,30 @@
 -- for a pico-8 number.
 --
 -- args:
---   ax,ay [number]: first point
---   bx,by [number]: second point
+--   a [table]: first point, anything with x,y
+--   x,y [number]: second point
 -- returns: [number]: distance in pixels
 -- callers: toward, strandat, knot, stepfeet, spin, stepstrike, feel,
 --   mourners_in, stepprey, watch, shines, alarm, scare, blocked, stepphial
 -- globals: none
-function dist(ax,ay,bx,by)
- local dx,dy=(ax-bx)/8,(ay-by)/8
+function dist(a,x,y)
+ local dx,dy=(a.x-x)/8,(a.y-y)/8
  return sqrt(dx*dx+dy*dy)*8
 end
 
 -- find the direction from one point to another
 -- args:
---   ax,ay [number]: from
---   bx,by [number]: to
--- returns: [number],[number],[number]: x and y parts of the unit vector from a to b,
+--   a [table]: from, anything with x,y
+--   x,y [number]: to
+-- returns: [number],[number],[number]: x and y parts of the unit vector from a to x,y,
 --   and the distance in pixels. all 0 if they are less than .1 pixels apart
 -- callers: confine, tie, strike, mourners_in, stepprey, blocked, hurl, newhunt,
 --   findshade
 -- globals: none
-function toward(ax,ay,bx,by)
- local d=dist(ax,ay,bx,by)
+function toward(a,x,y)
+ local d=dist(a,x,y)
  if (d<.1) return 0,0,0
- return (bx-ax)/d,(by-ay)/d,d
+ return (x-a.x)/d,(y-a.y)/d,d
 end
 
 -- find how far to turn from one angle to another, the short way round
@@ -53,7 +53,7 @@ end
 --   pillars [table]: list of pillars
 function confine(o,r)
  for p in all(pillars) do
-  local dx,dy,d=toward(p.x,p.y,o.x,o.y)
+  local dx,dy,d=toward(p,o.x,o.y)
   if d<p.r+r then
    o.x,o.y=p.x+dx*(p.r+r),p.y+dy*(p.r+r)
   end
@@ -64,15 +64,15 @@ end
 -- print text centred on a column of the screen
 -- args:
 --   s [string]: text, one line
---   x [number]: middle, in pixels
 --   y [number]: top, in pixels
 --   c [number]: colour
+--   x [number]: middle, in pixels [optional] (64)
 -- returns: nothing
 -- callers: drw.title, drw.rite, drw.gift, drw.dead, drw.reign
 -- globals: none
-function center(s,x,y,c)
+function center(s,y,c,x)
  -- the first print is off screen, just to measure the width
- print(s,x-print(s,0,-20)/2,y,c)
+ print(s,(x or 64)-print(s,0,-20)/2,y,c)
 end
 
 -- let ash drift up the screen, behind the words between hunts

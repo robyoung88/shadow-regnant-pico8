@@ -1,5 +1,4 @@
 # made by tools/debug.sh
 build/shelob_debug.p8
 debug_tmp.p8
-src/debug_tmp.lua
 __pycache__/

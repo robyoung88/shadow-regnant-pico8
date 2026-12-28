@@ -62,7 +62,7 @@ function newhunt()
  local fx,fy
  for i in all(split"1,2,4,3,1") do
   local p=pillars[i]
-  local dx,dy=toward(p.x,p.y,64,60)
+  local dx,dy=toward(p,64,60)
   local x,y=p.x+dx*p.r,p.y+dy*p.r
   if (fx) lay(fx,fy,x,y) lay(x,y,64,60)
   fx,fy=x,y
@@ -74,24 +74,33 @@ end
 
 upd,drw={},{}
 
+-- check for the x button, with a sound, unless the screen is still too new
+-- args:
+--   n [number]: frames that have to pass first
+-- returns: [boolean]: true if it was pressed, otherwise nil
+-- callers: upd.title, upd.rite, upd.gift, upd.dead, upd.reign
+-- globals:
+--   st [number]: frames spent on this screen
+function pressed(n)
+ if (btnp(5) and st>n) sfx(1,3) return true
+end
+
 -- title: wait for a button
 -- args: none
 -- returns: nothing
 -- callers: _update60
--- globals:
---   st [number]: frames spent on this screen
+-- globals: none
 function upd.title()
- if (btnp(5) and st>20) sfx(1,3) newgame()
+ if (pressed(20)) newgame()
 end
 
 -- words before a rite: wait for a button
 -- args: none
 -- returns: nothing
 -- callers: _update60
--- globals:
---   st [number]: frames spent on this screen
+-- globals: none
 function upd.rite()
- if (btnp(5) and st>20) sfx(1,3) newhunt()
+ if (pressed(20)) newhunt()
 end
 
 -- the hunt: move everything, let prey in, and watch her hunger
@@ -181,17 +190,15 @@ end
 --   rite [number]: current level; changed here
 --   choice [table]: the three gifts on offer; changed here
 --   pick [number]: selected gift, 1-3; changed here
---   st [number]: frames spent on this screen
 function upd.gift()
  local o=pick
  if (btnp(0)) pick-=1
  if (btnp(1)) pick+=1
  pick=mid(1,pick,3)
  if (o!=pick) sfx(0,3)
- if btnp(5) and st>30 then
+ if pressed(30) then
   have[choice[pick][1]]+=1
   rite+=1
-  sfx(1,3)
   go_to("rite")
  end
 end
@@ -204,7 +211,7 @@ end
 --   hunger [number]: strength left, 0-100. at 0 she dies; changed here
 --   st [number]: frames spent on this screen
 function upd.dead()
- if (btnp(5) and st>60) hunger=100 sfx(1,3) go_to("rite")
+ if (pressed(60)) hunger=100 go_to("rite")
  if (btnp(4) and st>60) go_to("title")
 end
 
@@ -212,10 +219,9 @@ end
 -- args: none
 -- returns: nothing
 -- callers: _update60
--- globals:
---   st [number]: frames spent on this screen
+-- globals: none
 function upd.reign()
- if (btnp(5) and st>90) go_to("title")
+ if (pressed(90)) go_to("title")
 end
 
 -- throw blood and ash around a place
@@ -224,16 +230,16 @@ end
 -- left, c [number]: colour
 --
 -- args:
---   x,y [number]: place
+--   o [table]: place, anything with x,y
 --   n [number]: how many
 -- returns: nothing
 -- callers: stepstrike, bite, stepphial
 -- globals:
 --   motes [table]: list of motes, see burst
-function burst(x,y,n)
+function burst(o,n)
  for i=1,n do
   local a,v=rnd(),.2+rnd(1.3)
-  add(motes,{x=x,y=y,vx=cos(a)*v,vy=sin(a)*v,n=20+rnd(30),
+  add(motes,{x=o.x,y=o.y,vx=cos(a)*v,vy=sin(a)*v,n=20+rnd(30),
    c=rnd({8,14,8,7})})
  end
 end

@@ -3,8 +3,16 @@ version 43
 __lua__
 -- daughter of the unlight
 -- the dark is fed
+function rows(s)
+local t={}
+for r in all(split(s,"\n")) do add(t,split(r,"|")) end
+return t
+end
 cw,ch=128,116
-gates={{127,58},{64,0},{0,58},{64,115}}
+gates=rows[[127|58
+64|0
+0|58
+64|115]]
 hidespd=.75
 silkspd=1.35
 striken=8
@@ -16,14 +24,13 @@ wavespd=1.7
 fade=.993
 pass=.8
 wearn=300
-kinds={
-{r=25,spd=.3,food=26},
-{r=22,spd=.36,food=32},
-{r=0,spd=.3,food=38},
-{r=30,spd=.26,food=45},
-{r=40,spd=.31,food=34,w=.1},
-{r=36,spd=.34,food=36,w=.07},
-{r=26,spd=.3,food=40}}
+kinds=rows[[25|.3|26
+22|.36|32
+0|.3|38
+30|.26|45
+40|.31|34|.1
+36|.34|36|.07
+26|.3|40]]
 glassr=24
 mourners=3
 mournn=200
@@ -41,49 +48,47 @@ blastr=60
 wards=split"1,4"
 blast=60
 burnr=18
-rites={
-{"the pilgrims","1",5,2,"their light makes them run.\nwait at its edge, then strike.\n\nlay silk across their way,\nrest a leg on it, and listen."},
-{"the unseen","3,3,1",5,2,"something small has come\nwearing nothing but absence.\n\nmy eyes are no use.\nthe web will show me where."},
-{"the blades","2,2,1",6,2,"these ones cut my lines,\nand hunt what they can see.\n\nstrike first."},
-{"the watcher","8,8,1",6,3,"one i cannot see tells\nthe blades where i am.\n\na pale eye means it has me.\nhide behind stone, or eat it."},
-{"the mournful","5,5,1",6,2,"they come from every side\nto the last place i fed.\n\ntheir hoods hide everything\nbut what they face.\n\ni will come from behind."},
-{"the light","4,1,3",7,2,"an old star in a glass.\nit swells and it fades.\n\nbright, it burns my mouth.\nstrike when the glass is dim."},
-{"the vigil","6,6,1",6,2,"two walk as one, each watching\nwhere the other does not.\n\nneither of them\never looks behind."},
-{"the phials","7,7,1",6,3,"two guard another. one hunts,\none throws a star at any noise.\n\nwhen it lands, i run,\nor put stone between us."},
-{"the procession","1,2,4,5,6,7,7,8,8",8,3,"they come together now.\n\none scream will scatter them."},
-{"the offering","2,4,5,6,7,7,8,8",10,3,"no more hiding what i am.\n\nfeed, until the dark\nhas only my name."}}
+rites=rows[[the pilgrims|1,1|5|2|their light makes them run.;wait at its edge, then strike.;;lay silk across their way,;rest a leg on it, and listen.
+the unseen|3,3,1|5|2|something small has come;wearing nothing but absence.;;my eyes are no use.;the web will show me where.
+the blades|2,2,1|6|2|these ones cut my lines,;and hunt what they can see.;;strike first.
+the watcher|8,8,1|6|3|one i cannot see tells;the blades where i am.;;a pale eye means it has me.;hide behind stone, or eat it.
+the mournful|5,5,1|6|2|they come from every side;to the last place i fed.;;their hoods hide everything;but what they face.;;i will come from behind.
+the light|4,1,3|7|2|an old star in a glass.;it swells and it fades.;;bright, it burns my mouth.;strike when the glass is dim.
+the vigil|6,6,1|6|2|two walk as one, each watching;where the other does not.;;neither of them;ever looks behind.
+the phials|7,7,1|6|3|two guard another. one hunts,;one throws a star at any noise.;;when it lands, i run,;or put stone between us.
+the procession|1,2,4,5,6,7,7,8,8|8|3|they come together now.;;one scream will scatter them.
+the offering|2,4,5,6,7,7,8,8|10|3|no more hiding what i am.;;feed, until the dark;has only my name.]]
 numerals=split"i,ii,iii,iv,v,vi,vii,viii,ix,x"
-gifts={
-{"reach","strike\nfurther",1},
-{"haste","walk\nfaster",2},
-{"silk","longer\nlines",3},
-{"tremor","feel as\nyou walk",4},
-{"shroud","harder\nto see",5},
-{"patience","hunger\nslower",6}}
+gifts=rows[[reach|strike;further|1
+haste|walk;faster|2
+silk|longer;lines|3
+tremor|feel as;you walk|4
+shroud|harder;to see|5
+patience|hunger;slower|6]]
 gx,go="\151","\142"
-function dist(ax,ay,bx,by)
-local dx,dy=(ax-bx)/8,(ay-by)/8
+function dist(a,x,y)
+local dx,dy=(a.x-x)/8,(a.y-y)/8
 return sqrt(dx*dx+dy*dy)*8
 end
-function toward(ax,ay,bx,by)
-local d=dist(ax,ay,bx,by)
+function toward(a,x,y)
+local d=dist(a,x,y)
 if (d<.1) return 0,0,0
-return (bx-ax)/d,(by-ay)/d,d
+return (x-a.x)/d,(y-a.y)/d,d
 end
 function angdiff(a,b)
 return (a-b+.5)%1-.5
 end
 function confine(o,r)
 for p in all(pillars) do
-local dx,dy,d=toward(p.x,p.y,o.x,o.y)
+local dx,dy,d=toward(p,o.x,o.y)
 if d<p.r+r then
 o.x,o.y=p.x+dx*(p.r+r),p.y+dy*(p.r+r)
 end
 end
 o.x,o.y=mid(o.x,r,cw-r),mid(o.y,r,ch-r)
 end
-function center(s,x,y,c)
-print(s,x-print(s,0,-20)/2,y,c)
+function center(s,y,c,x)
+print(s,(x or 64)-print(s,0,-20)/2,y,c)
 end
 function drawash()
 for i=1,24 do
@@ -94,18 +99,18 @@ end
 function newweb()
 nodes,strands,pulses={},{},{}
 end
-function strandat(x,y,r)
+function strandat(o,r)
 local found,bp
 for s in all(strands) do
 local a=s.a
-local pos=mid(0,(x-a.x)*s.ux+(y-a.y)*s.uy,s.len)
-local d=dist(a.x+s.ux*pos,a.y+s.uy*pos,x,y)
+local pos=mid(0,(o.x-a.x)*s.ux+(o.y-a.y)*s.uy,s.len)
+local d=dist(o,a.x+s.ux*pos,a.y+s.uy*pos)
 if (d<r) found,bp,r=s,pos,d
 end
 return found,bp
 end
 function tie(a,b,i)
-local ux,uy,len=toward(a.x,a.y,b.x,b.y)
+local ux,uy,len=toward(a,b.x,b.y)
 if (len<2) return
 local s={a=a,b=b,ux=ux,uy=uy,len=len,wear=0}
 add(strands,s,i or #strands+1)
@@ -125,10 +130,10 @@ end
 end
 function knot(x,y)
 for n in all(nodes) do
-if (dist(n.x,n.y,x,y)<6) return n
+if (dist(n,x,y)<6) return n
 end
 local n={x=x,y=y,links={},comp=0}
-local s,pos=strandat(x,y,5)
+local s,pos=strandat(n,5)
 if s then
 n.x,n.y=s.a.x+s.ux*pos,s.a.y+s.uy*pos
 local i=1
@@ -223,7 +228,7 @@ f.x+=(x-f.x)/f.k
 f.y+=(y-f.y)/f.k
 f.k-=1
 else
-local far=dist(f.x,f.y,x,y)
+local far=dist(f,x,y)
 local o=s.feet[i%4==0 and i-1 or i+1]
 if (far>5 and o.k==0 or far>9) f.k=5
 end
@@ -248,7 +253,7 @@ if dx!=0 or dy!=0 then
 if (dx!=0 and dy!=0) dx*=.707 dy*=.707
 s.dx,s.dy,s.still=dx,dy,0
 local v=hidespd+have.haste*.15
-if (strandat(s.x,s.y,5)) v*=silkspd
+if (strandat(s,5)) v*=silkspd
 s.x+=dx*v
 s.y+=dy*v
 confine(s,5)
@@ -265,7 +270,7 @@ end
 function spin()
 local s=she
 if s.spin then
-if (dist(s.spin.x,s.spin.y,s.x,s.y)>8) lay(s.spin.x,s.spin.y,s.x,s.y)
+if (dist(s.spin,s.x,s.y)>8) lay(s.spin.x,s.spin.y,s.x,s.y)
 s.spin=nil
 else
 s.spin={x=s.x,y=s.y}
@@ -276,7 +281,7 @@ function strike()
 local s=she
 local near=range()+bitr
 for p in all(preys) do
-local dx,dy,d=toward(s.x,s.y,p.x,p.y)
+local dx,dy,d=toward(s,p.x,p.y)
 if p.k!=3 and not bright(p) and d<near and dx*s.dx+dy*s.dy>.5 then
 near,s.dx,s.dy=d,dx,dy
 end
@@ -290,15 +295,15 @@ s.x+=s.dx*range()/striken
 s.y+=s.dy*range()/striken
 confine(s,5)
 for p in all(preys) do
-if dist(s.x,s.y,p.x,p.y)<bitr then
+if dist(s,p.x,p.y)<bitr then
 if bright(p) then
-burst(p.x,p.y,12)
+burst(p,12)
 s.x-=s.dx*14
 s.y-=s.dy*14
 confine(s,5)
 s.st,s.cool="prowl",60
 wound(20)
-scare(p.x,p.y,34)
+scare(p,34)
 else
 bite(p)
 end
@@ -308,20 +313,20 @@ end
 s.tm-=1
 if s.tm<=0 then
 s.st,s.cool="prowl",45
-scare(s.x,s.y,34)
+scare(s,34)
 end
 end
 function bite(p)
 del(preys,p)
 add(graves,{p.x,p.y})
 she.st,she.tm,she.meal,she.seen="feed",50,p,0
-burst(p.x,p.y,24)
-scare(p.x,p.y,30)
+burst(p,24)
+scare(p,30)
 sfx(5,3)
 end
 function swallow()
 local s=she
-hunger=min(100,hunger+kinds[s.meal.k].food)
+hunger=min(100,hunger+kinds[s.meal.k][3])
 eaten+=1
 total+=1
 s.st,s.meal,s.cool="prowl",nil,10
@@ -330,25 +335,22 @@ function feel()
 local s=she
 s.felt=nil
 if (s.st!="prowl" or s.still<restn and have.tremor==0) return
-local on=strandat(s.x,s.y,6)
+local on=strandat(s,6)
 for f in all(s.feet) do
-on=on or strandat(f.x,f.y,3)
+on=on or strandat(f,3)
 end
 if (not on) return
 s.felt=on.a.comp
 for p in all(pulses) do
-local x,y=pulseat(p)
+local q=p.s
+local x,y=q.a.x+q.ux*p.pos,q.a.y+q.uy*p.pos
 for f in all(s.feet) do
-if abs(f.x-x)<4 and p.s.a.comp==s.felt and f.glow<8 and dist(f.x,f.y,x,y)<4 then
+if abs(f.x-x)<4 and q.a.comp==s.felt and f.glow<8 and dist(f,x,y)<4 then
 f.glow=16
 sfx(p.amp>.45 and 3 or 2,2)
 end
 end
 end
-end
-function pulseat(p)
-local s=p.s
-return s.a.x+s.ux*p.pos,s.a.y+s.uy*p.pos
 end
 function wound(n)
 hunger-=n
@@ -376,13 +378,13 @@ local q,gate,a=newprey(5),gates[(n+i)%4+1],turn+i/mourners
 local o={x=g[1]+cos(a)*9,y=g[2]+sin(a)*9}
 confine(o,4)
 q.path={gate,{o.x,o.y,g},gates[(n+3)%4+1]}
-q.walk=dist(gate[1],gate[2],o.x,o.y)
+q.walk=dist(o,gate[1],gate[2])
 far=max(far,q.walk)
 add(group,q)
 end
 for q in all(group) do
 local gate=q.path[1]
-local dx,dy=toward(64,58,gate[1],gate[2])
+local dx,dy=toward({x=64,y=58},gate[1],gate[2])
 q.x,q.y=gate[1]+dx*(far-q.walk),gate[2]+dy*(far-q.walk)
 q.h=atan2(-dx,-dy)
 add(preys,q)
@@ -403,7 +405,7 @@ end
 end
 function stepprey(p)
 local kind=kinds[p.k]
-p.r=kind.r
+p.r=kind[1]
 if (p.k==7 and not p.phial) p.r=13
 if (p.r>0) p.r+=p.k==4 and sin(t()/5)*12 or sin(t()*1.7+p.step/9)
 if p.mourn>0 and p.st=="walk" then
@@ -417,7 +419,7 @@ gaze(p)
 watch(p)
 return
 end
-local v=kind.spd
+local v=kind[2]
 local goal,keep=p.path[1]
 if p.st=="flee" then
 v*=2
@@ -426,7 +428,7 @@ v*=1.7
 goal,keep={she.x,she.y},true
 p.tm-=1
 if (p.tm<=0) p.st="walk"
-if dist(p.x,p.y,she.x,she.y)<9 and she.st=="prowl" then
+if dist(p,she.x,she.y)<9 and she.st=="prowl" then
 wound(18)
 p.st="flee"
 end
@@ -438,7 +440,7 @@ if beside then
 goal={m.x-sin(m.h)*p.side,m.y+cos(m.h)*p.side}
 v*=1.6
 keep=true
-elseif m and p.st=="walk" and dist(p.x,p.y,m.x,m.y)>18 then
+elseif m and p.st=="walk" and dist(p,m.x,m.y)>18 then
 v*=.3
 end
 if p.spy and p.st=="walk" then
@@ -449,7 +451,7 @@ goal,keep={o.x,o.y},true
 v*=1.7
 end
 v*=tangle(p)
-local dx,dy,d=toward(p.x,p.y,goal[1],goal[2])
+local dx,dy,d=toward(p,goal[1],goal[2])
 v=min(v,d)
 if d<4 and not keep then
 deli(p.path,1)
@@ -459,7 +461,7 @@ if (#p.path==0) del(preys,p)
 return
 end
 for q in all(pillars) do
-local qx,qy,qd=toward(p.x,p.y,q.x,q.y)
+local qx,qy,qd=toward(p,q.x,q.y)
 if qd<q.r+9 and qd<d and qx*dx+qy*dy>.3 then
 local side=sgn(qx*dy-qy*dx)
 dx,dy=dx*.4-qy*side,dy*.4+qx*side
@@ -472,7 +474,7 @@ p.h=beside and m.h or p.h+angdiff(atan2(dx,dy),p.h)*.08
 gaze(p)
 if (abs(dx)>.2) p.flip=dx<0
 for q in all(pillars) do
-local qx,qy,qd=toward(q.x,q.y,p.x,p.y)
+local qx,qy,qd=toward(q,p.x,p.y)
 if (qd<q.r+3) p.x,p.y=q.x+qx*(q.r+3),q.y+qy*(q.r+3)
 end
 watch(p)
@@ -480,7 +482,7 @@ end
 function gaze(p)
 if p.k==6 then
 p.look+=mid(-scanspd,p.aim-p.look,scanspd)
-local w=scan-kinds[6].w
+local w=scan-kinds[6][4]
 if (p.look==p.aim) p.aim=rnd(w*2)-w
 end
 p.a=p.h+p.look
@@ -489,7 +491,7 @@ function bright(p)
 return p.k==4 and p.r>glassr
 end
 function tangle(p)
-local s,pos=strandat(p.x,p.y,3)
+local s,pos=strandat(p,3)
 p.buzz=max(0,p.buzz-1)
 if not s then
 p.on=nil
@@ -510,45 +512,45 @@ return .4
 end
 function watch(p)
 if (she.st!="prowl") return
-local d=dist(p.x,p.y,she.x,she.y)
+local d=dist(p,she.x,she.y)
 if p.k==3 then
 if (d<15 and she.still==0) alarm(p)
 if (d>70) p.spy=nil
-if d<spyr and p.st=="walk" and not blocked(p.x,p.y,she.x,she.y) then
+if d<spyr and p.st=="walk" and not blocked(p) then
 p.spy=true
 she.pale+=.05
 if (she.pale>=1) betray()
 end
-elseif shines(p,she.x,she.y) and not blocked(p.x,p.y,she.x,she.y) then
+elseif shines(p,she) and not blocked(p) then
 lit=true
 if (p.k==4 and t()*8%1<.12) wound(1)
 she.seen+=notice/(1+have.shroud*.6)
 if she.seen>=1 then
 if (p.st=="walk") sfx(6,3)
 alarm(p)
-scare(p.x,p.y,30)
+scare(p,30)
 end
 end
 end
 function betray()
 for q in all(preys) do
 if q.phial then
-hurl(q,she.x,she.y)
+hurl(q,she)
 elseif q.k==2 and q.st!="flee" then
 if (q.st=="walk") sfx(14,3)
 q.st,q.tm="hunt",90
 end
 end
 end
-function shines(p,x,y)
-local r=p.r
+function shines(p,o)
+local x,y,r=o.x,o.y,p.r
 if (abs(p.x-x)>=r or abs(p.y-y)>=r) return false
-local w=kinds[p.k].w
-return dist(p.x,p.y,x,y)<r and
+local w=kinds[p.k][4]
+return dist(p,x,y)<r and
 (not w or abs(angdiff(atan2(x-p.x,y-p.y),p.a))<w)
 end
 function alarm(p)
-if (p.phial) hurl(p,she.x,she.y) return
+if (p.phial) hurl(p,she) return
 if (p.st!="walk") return
 if p.k==2 then
 p.st,p.tm="hunt",200
@@ -558,30 +560,30 @@ p.st="flee"
 if (p.mate) alarm(p.mate)
 local near=999
 for g in all(gates) do
-local d=dist(p.x,p.y,g[1],g[2])
+local d=dist(p,g[1],g[2])
 if (d<near) near,p.path=d,{g}
 end
 end
-function scare(x,y,r)
+function scare(o,r)
 for p in all(preys) do
-local d=dist(p.x,p.y,x,y)
+local d=dist(p,o.x,o.y)
 if p.phial then
-if (d<hearr) hurl(p,x,y)
+if (d<hearr) hurl(p,o)
 elseif d<r then
 alarm(p)
 end
 end
 end
-function blocked(ax,ay,bx,by)
-local dx,dy,d=toward(ax,ay,bx,by)
+function blocked(o)
+local dx,dy,d=toward(o,she.x,she.y)
 for p in all(pillars) do
-local n=mid(0,(p.x-ax)*dx+(p.y-ay)*dy,d)
-if (dist(ax+dx*n,ay+dy*n,p.x,p.y)<p.r-1) return true
+local n=mid(0,(p.x-o.x)*dx+(p.y-o.y)*dy,d)
+if (dist(p,o.x+dx*n,o.y+dy*n)<p.r-1) return true
 end
 end
-function hurl(p,x,y)
-local dx,dy,d=toward(p.x,p.y,x,y)
-local o={x=x,y=y}
+function hurl(p,q)
+local dx,dy,d=toward(p,q.x,q.y)
+local o={x=q.x,y=q.y}
 confine(o,4)
 p.phial,p.mate,p.path=false,nil,{{o.x,o.y},p.path[#p.path]}
 d=min(d,throwr)
@@ -601,18 +603,18 @@ drawlight(o)
 o.rows,tape=tape
 elseif o.n==0 then
 sfx(13,2)
-burst(o.x,o.y,30)
+burst(o,30)
 local s=she
-if s.hurt<21 and dist(o.x,o.y,s.x,s.y)<blastr and not blocked(o.x,o.y,s.x,s.y) then
+if s.hurt<21 and dist(o,s.x,s.y)<blastr and not blocked(o) then
 wound(blast)
 s.hurt=21
 end
 for i=1,9 do
-local s=strandat(o.x,o.y,burnr)
+local s=strandat(o,burnr)
 if (s) cut(s)
 end
 relabel()
-scare(o.x,o.y,0)
+scare(o,0)
 elseif o.n<-14 then
 del(phials,o)
 elseif o.n>0 and o.n<fusen and o.n%(o.n>45 and 20 or 8)==0 then
@@ -640,7 +642,7 @@ she=newshe()
 local fx,fy
 for i in all(split"1,2,4,3,1") do
 local p=pillars[i]
-local dx,dy=toward(p.x,p.y,64,60)
+local dx,dy=toward(p,64,60)
 local x,y=p.x+dx*p.r,p.y+dy*p.r
 if (fx) lay(fx,fy,x,y) lay(x,y,64,60)
 fx,fy=x,y
@@ -650,11 +652,14 @@ eaten,nextin,lit=0,60,false
 go_to("hunt")
 end
 upd,drw={},{}
+function pressed(n)
+if (btnp(5) and st>n) sfx(1,3) return true
+end
 function upd.title()
-if (btnp(5) and st>20) sfx(1,3) newgame()
+if (pressed(20)) newgame()
 end
 function upd.rite()
-if (btnp(5) and st>20) sfx(1,3) newhunt()
+if (pressed(20)) newhunt()
 end
 function upd.hunt()
 local r=rites[rite]
@@ -705,24 +710,23 @@ if (btnp(0)) pick-=1
 if (btnp(1)) pick+=1
 pick=mid(1,pick,3)
 if (o!=pick) sfx(0,3)
-if btnp(5) and st>30 then
+if pressed(30) then
 have[choice[pick][1]]+=1
 rite+=1
-sfx(1,3)
 go_to("rite")
 end
 end
 function upd.dead()
-if (btnp(5) and st>60) hunger=100 sfx(1,3) go_to("rite")
+if (pressed(60)) hunger=100 go_to("rite")
 if (btnp(4) and st>60) go_to("title")
 end
 function upd.reign()
-if (btnp(5) and st>90) go_to("title")
+if (pressed(90)) go_to("title")
 end
-function burst(x,y,n)
+function burst(o,n)
 for i=1,n do
 local a,v=rnd(),.2+rnd(1.3)
-add(motes,{x=x,y=y,vx=cos(a)*v,vy=sin(a)*v,n=20+rnd(30),
+add(motes,{x=o.x,y=o.y,vx=cos(a)*v,vy=sin(a)*v,n=20+rnd(30),
 c=rnd({8,14,8,7})})
 end
 end
@@ -787,10 +791,10 @@ end
 drawrow(a,b,y,shade,k+1,c)
 end
 function findshade(p)
-local hood=kinds[p.k].w
+local hood=kinds[p.k][4]
 p.shade={}
 for q in all(pillars) do
-local dx,dy,d=toward(p.x,p.y,q.x,q.y)
+local dx,dy,d=toward(p,q.x,q.y)
 if d<p.r+q.r then
 local a,w=atan2(dx,dy),atan2(sqrt(d*d-q.r*q.r),-q.r)
 if not hood or abs(angdiff(a,p.a))<hood+w then
@@ -809,7 +813,7 @@ r*=.62
 c=star and 13 or 5
 end
 if (r<=0) return
-local hood,left,right=kinds[p.k].w,{},{}
+local hood,left,right=kinds[p.k][4],{},{}
 if hood then
 left,right=slice(p.x,p.y,r,p.a-hood,p.a+hood,0,0)
 elseif #p.shade==0 and not tape then
@@ -824,9 +828,9 @@ for n,e in pairs(left) do
 drawrow(e,right[n],n,p.shade,1,c)
 end
 end
-function inlight(x,y)
+function inlight(o)
 for p in all(preys) do
-if (shines(p,x,y)) return true
+if (shines(p,o)) return true
 end
 end
 function drawweb()
@@ -859,39 +863,41 @@ end
 end
 function drawshe()
 local s=she
-local open=inlight(s.x,s.y) or s.st!="prowl"
-local c,s1=cos(s.a),sin(s.a)
-local leg,body=open and 6 or 13,open and 4 or 2
+local open=inlight(s) or s.st!="prowl"
+local x,y,c,s1=s.x,s.y,cos(s.a),sin(s.a)
+local leg,body,mark=open and 6 or 13,open and 4 or 2,open and 10 or 5
 if (s.hurt%6>3) leg,body=14,8
 for i,f in ipairs(s.feet) do
-local hx,hy=s.x+c*(2-(i-1)%4),s.y+s1*(2-(i-1)%4)
+local n=2-(i-1)%4
+local hx,hy=x+c*n,y+s1*n
 local kx,ky=(hx+f.x)/2,(hy+f.y)/2-4
 local lc=f.glow>0 and (f.glow>8 and 7 or 14) or leg
 line(hx,hy,kx,ky,lc)
 line(kx,ky,f.x,f.y,lc)
 if (f.glow>8) circ(f.x,f.y,17-f.glow,8)
 end
-circfill(s.x-c*5,s.y-s1*5,5,0)
-circfill(s.x-c*5,s.y-s1*5,4,body)
-line(s.x-c*3,s.y-s1*3,s.x-c*8,s.y-s1*8,open and 10 or 5)
-circfill(s.x-c*5,s.y-s1*5,1,open and 10 or 5)
-circfill(s.x+c*2,s.y+s1*2,3,0)
-circfill(s.x+c*2,s.y+s1*2,2,body)
-for i=-1,1,2 do
-local ex,ey=s.x+c*4-s1*i*1.5,s.y+s1*4+c*i*1.5
-pset(ex,ey,14)
+local bx,by,fx,fy=x-c*5,y-s1*5,x+c*2,y+s1*2
+circfill(bx,by,5,0)
+circfill(bx,by,4,body)
+line(x-c*3,y-s1*3,x-c*8,y-s1*8,mark)
+circfill(bx,by,1,mark)
+circfill(fx,fy,3,0)
+circfill(fx,fy,2,body)
+for i=-1.5,1.5,3 do
+pset(x+c*4-s1*i,y+s1*4+c*i,14)
 end
 local e=max(s.seen,s.pale)
 if e>0 and s.st=="prowl" then
 local h,c=e*3,s.pale>s.seen and 12 or e>.6 and 14 or 7
-ovalfill(s.x-5,s.y-17-h,s.x+5,s.y-17+h,0)
-oval(s.x-5,s.y-17-h,s.x+5,s.y-17+h,c)
-circfill(s.x,s.y-17,e,c)
+y-=17
+ovalfill(x-5,y-h,x+5,y+h,0)
+oval(x-5,y-h,x+5,y+h,c)
+circfill(x,y,e,c)
 end
 end
 function drawprey(p)
 if (p.k==3) return
-if kinds[p.k].w and sin(p.a)<-.4 then
+if kinds[p.k][4] and sin(p.a)<-.4 then
 local c=p.k==5 and 13 or 8
 pal(1,c)
 pal(10,c)
@@ -937,7 +943,7 @@ end
 for o in all(phials) do drawburst(o,true) end
 for p in all(pillars) do
 circfill(p.x,p.y,p.r,0)
-circ(p.x,p.y,p.r,inlight(p.x,p.y) and 6 or 2)
+circ(p.x,p.y,p.r,inlight(p) and 6 or 2)
 circ(p.x,p.y,p.r-3,3)
 end
 for g in all(graves) do
@@ -983,60 +989,41 @@ camera()
 drawneeds()
 end
 function drawmask(x,y,k)
-for i=-1,1,2 do
-for n=0,3 do
-local kx,ky=x+i*(20+n*5),y-26+n*13
-line(x+i*9,y-8+n*5,kx,ky,n%2==0 and 6 or 5)
-line(kx,ky,x+i*(25+n*2),y-10+n*14,n%2==0 and 6 or 5)
-end
-end
 ovalfill(x-14,y-22,x+14,y+16,0)
-ovalfill(x-13,y-21,x+13,y+13,7)
-for i=0,12 do
-line(x-9+i*.6,y+7+i,x+9-i*.6,y+7+i,7)
+sspr(0,64,71,59,x-35,y-26)
+for i=-6,6,12 do
+ovalfill(x+i-4,y-6-k*3,x+i+4,y-6+k*3,0)
+if (k>.5) circfill(x+i,y-6,1,14)
 end
-for i=0,28,2 do
-line(x+8-abs(i-12)*.3,y-15+i,x+12-abs(i-12)*.4,y-15+i,6)
-end
-for i=-1,1,2 do
-ovalfill(x+i*6-4,y-6-k*3,x+i*6+4,y-6+k*3,0)
-if (k>.5) circfill(x+i*6,y-6,1,14)
-circfill(x+i*4,y-13,1,0)
-circfill(x+i*9,y-13,1,0)
-line(x+i*6,y,x+i*4,y+10,10)
-line(x+i*2,y+9,x+i*2,y+14,0)
-end
-line(x,y-21,x,y+18,8)
-circ(x,y-17,2,8)
 end
 function drw.title()
 sigil(64,44,44,2,t()/90)
 drawash()
 drawmask(64,44,mid(0,sin(t()/7)*-2+1,1))
-center("\^w\^tdaughter",64,87,7)
-center("\^w\^tof the unlight",64,99,7)
-center("the dark must be fed",64,112,13)
-center("press "..gx,64,121,st%80<56 and 8 or 2)
+center("\^w\^tdaughter",87,7)
+center("\^w\^tof the unlight",99,7)
+center("the dark must be fed",112,13)
+center("press "..gx,121,st%80<56 and 8 or 2)
 if (best>0) print(numerals[best],3,3,10)
 end
 function drw.rite()
 sigil(64,56,52,3,t()/120)
 drawash()
-center("\^w\^t"..numerals[rite],64,10,8)
-center(rites[rite][1],64,25,7)
+center("\^w\^t"..numerals[rite],10,8)
+center(rites[rite][1],25,7)
 line(44,34,84,34,2)
-for i,l in ipairs(split(rites[rite][5],"\n")) do
-if (st>i*14) center(l,64,36+i*8,st>i*14+10 and 6 or 5)
+for i,l in ipairs(split(rites[rite][5],";")) do
+if (st>i*14) center(l,36+i*8,st>i*14+10 and 6 or 5)
 end
 if rite==1 then
-center(go.." start and end a line of silk",64,94,13)
-center(gx.." strike",64,102,13)
+center(go.." start and end a line of silk",94,13)
+center(gx.." strike",102,13)
 end
-center(gx,64,118,st%80<56 and 8 or 2)
+center(gx,118,st%80<56 and 8 or 2)
 end
 function drw.gift()
 drawash()
-center("\^tthe dark provides",64,10,7)
+center("\^tthe dark provides",10,7)
 for i,g in ipairs(choice) do
 local on=i==pick
 local x,y=i*42-20,on and 32 or 36
@@ -1047,21 +1034,21 @@ sigil(x,y+20,13,on and 8 or 5,on and t()/20 or i/16)
 if (not on) pal(7,5)
 spr(15+g[3],x-4,y+16)
 pal(7,7)
-center(g[1],x,y+38,on and 7 or 5)
-local w=split(g[2],"\n")
-center(w[1],x,y+48,on and 6 or 5)
-center(w[2],x,y+55,on and 6 or 5)
+center(g[1],y+38,on and 7 or 5,x)
+local w=split(g[2],";")
+center(w[1],y+48,on and 6 or 5,x)
+center(w[2],y+55,on and 6 or 5,x)
 end
-center("\139 \145  "..gx.." accept",64,114,8)
+center("\139 \145  "..gx.." accept",114,8)
 end
 function drw.dead()
 drawash()
 drawmask(64,44,max(0,1-st/60))
-center("the hunger remains",64,82,8)
-center(total.." devoured",64,92,5)
+center("the hunger remains",82,8)
+center(total.." devoured",92,5)
 if st>60 then
-center(gx.." rise again",64,108,7)
-center(go.." let it end",64,116,5)
+center(gx.." rise again",108,7)
+center(go.." let it end",116,5)
 end
 end
 function drw.reign()
@@ -1069,9 +1056,9 @@ sigil(64,46,40+sin(t()/6)*3,8,t()/30)
 sigil(64,46,56,2,-t()/50)
 drawash()
 drawmask(64,46,1)
-center("\^w\^tall is web",64,96,10)
-center(total.." devoured",64,110,6)
-if (st>90) center(gx,64,120,8)
+center("\^w\^tall is web",96,10)
+center(total.." devoured",110,6)
+if (st>90) center(gx,120,8)
 end
 function _init()
 cartdata("robyoung88_dotu_1")
@@ -1114,6 +1101,105 @@ __gfx__
 00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
 00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
 00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+00000000000000060000000000000000000000000000000000000006000000000000000000000000000000000000000000000000000000000000000000000000
+00000000000000066000000000000000000000000000000000000066000000000000000000000000000000000000000000000000000000000000000000000000
+00000000000000606000000000000000000000000000000000000060600000000000000000000000000000000000000000000000000000000000000000000000
+00000000000000600600000000000000000000000000000000000600600000000000000000000000000000000000000000000000000000000000000000000000
+00000000000000600600000000000000000000000000000000000600600000000000000000000000000000000000000000000000000000000000000000000000
+00000000000006000060000000000000777877700000000000006000060000000000000000000000000000000000000000000000000000000000000000000000
+00000000000006000006000000000077777877777000000000060000060000000000000000000000000000000000000000000000000000000000000000000000
+00000000000006000006000000000777778887777700000000060000060000000000000000000000000000000000000000000000000000000000000000000000
+00000000000006000000600000007777787878777770000000600000006000000000000000000000000000000000000000000000000000000000000000000000
+00000000000060000000600000077777787878777777000000600000006000000000000000000000000000000000000000000000000000000000000000000000
+00000000000060000000060000777777787878777777700006000000006000000000000000000000000000000000000000000000000000000000000000000000
+00000000000060000000006007777777778887766667770060000000006000000000000000000000000000000000000000000000000000000000000000000000
+00000000000600000000006077077770777877707777077060000000000600000000000000000000000000000000000000000000000000000000000000000000
+00000000005600000000000070007700077877000660007000000000000650000000000000000000000000000000000000000000000000000000000000000000
+00000000005550000000000077077770777877707777077000000000005550000000000000000000000000000000000000000000000000000000000000000000
+00000000005005000000000777777777777877776666777700000000050050000000000000000000000000000000000000000000000000000000000000000000
+00000000005000550000000777777777777877777777777700000005500050000000000000000000000000000000000000000000000000000000000000000000
+00000000005000005500000777777777777877777666677700000550000050000000000000000000000000000000000000000000000000000000000000000000
+00000000050000000050007777777777777877777777777770005000000005000000000000000000000000000000000000000000000000000000000000000000
+00000000050000000005507777777777777877777666667770550000000005000000000000000000000000000000000000000000000000000000000000000000
+00000000050000000000007770000000007870000000007770000000000005000000000000000000000000000000000000000000000000000000000000000000
+00000000050000000000007777777777777877777766666770000000000005000000000000000000000000000000000000000000000000000000000000000000
+00000000050000000000007777777777777877777777777770000000000005000000000000000000000000000000000000000000000000000000000000000000
+00000000050000000000007777777777777877777776666670000000000005000000000000000000000000000000000000000000000000000000000000000000
+00000000050000000000007777777777777877777777777770000000000005000000000000000000000000000000000000000000000000000000000000000000
+00000000050000000000007777777777777877777766666770000000000005000000000000000000000000000000000000000000000000000000000000000000
+00000666666000000000007777777a77777877777a77777770000000000066666600000000000000000000000000000000000000000000000000000000000000
+00000600500666666666600777777a77777877777a66667700666666666600500600000000000000000000000000000000000000000000000000000000000000
+00000600500000000000000777777a77777877777a77777700000000000000500600000000000000000000000000000000000000000000000000000000000000
+000006005000000000000007777777a777787777a666677700000000000000500600000000000000000000000000000000000000000000000000000000000000
+000006005000000000000000777777a777787777a777777000000000000000500600000000000000000000000000000000000000000000000000000000000000
+000006000000000000000000777777a777787777a666777000000000000000000600000000000000000000000000000000000000000000000000000000000000
+000006000000000000000000777777a777787777a777777000000000000000000600000000000000000000000000000000000000000000000000000000000000
+000006000000000000000000077777a777787777a666770000000000000000000600000000000000000000000000000000000000000000000000000000000000
+0000060000000000000055550077777a7778777a7777700555500000000000000600000000000000000000000000000000000000000000000000000000000000
+0000060000000000555500000007777a7078707a6667000000055550000000000600000000000000000000000000000000000000000000000000000000000000
+0000006000055555000000000007777a7078707a7770000000000005555500006000000000000000000000000000000000000000000000000000000000000000
+00000065555000000000000000007777707870666600000000000000000055556000000000000000000000000000000000000000000000000000000000000000
+00055550000000000000000000007777707870777700000000000000000000005555000000000000000000000000000000000000000000000000000000000000
+55500060000000000000000000000777707870666000000000000000000000006000555000000000000000000000000000000000000000000000000000000000
+50000060000000000000000000000077707870770000000000000000000000006000005000000000000000000000000000000000000000000000000000000000
+50000060000000000000000000000077777877770000000000000000000000006000005000000000000000000000000000000000000000000000000000000000
+05000060000000000000000000000007777877700000000000000000000000006000050000000000000000000000000000000000000000000000000000000000
+05000060000000000000000000000007777877700000000000000000000000006000050000000000000000000000000000000000000000000000000000000000
+05000060000000000000000000000000777877000000000000000000000000006000050000000000000000000000000000000000000000000000000000000000
+05000000000000000000000000000000077770000000000000000000000000000000050000000000000000000000000000000000000000000000000000000000
+05000000000000000000000000000000000000000000000000000000000000000000050000000000000000000000000000000000000000000000000000000000
+00500000000000000000000000000000000000000000000000000000000000000000500000000000000000000000000000000000000000000000000000000000
+00500000000000000000000000000000000000000000000000000000000000000000500000000000000000000000000000000000000000000000000000000000
+00500000000000000000000000000000000000000000000000000000000000000000500000000000000000000000000000000000000000000000000000000000
+00500000000000000000000000000000000000000000000000000000000000000000500000000000000000000000000000000000000000000000000000000000
+00050000000000000000000000000000000000000000000000000000000000000005000000000000000000000000000000000000000000000000000000000000
+00050000000000000000000000000000000000000000000000000000000000000005000000000000000000000000000000000000000000000000000000000000
+00050000000000000000000000000000000000000000000000000000000000000005000000000000000000000000000000000000000000000000000000000000
+00050000000000000000000000000000000000000000000000000000000000000005000000000000000000000000000000000000000000000000000000000000
+00050000000000000000000000000000000000000000000000000000000000000005000000000000000000000000000000000000000000000000000000000000
+00005000000000000000000000000000000000000000000000000000000000000050000000000000000000000000000000000000000000000000000000000000
+00005000000000000000000000000000000000000000000000000000000000000050000000000000000000000000000000000000000000000000000000000000
+00005000000000000000000000000000000000000000000000000000000000000050000000000000000000000000000000000000000000000000000000000000
 __sfx__
 000400001d03500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
 000c0000111451d0451d0251d01500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000

@@ -39,4 +39,4 @@ tools/build.py --png    # release cart, in build/
 tools/debug.sh          # the same with a level select in the pause menu
 ```
 
-The release uses 8,189 of PICO-8's 8,192 tokens, so new code means trimming old code.
+The build reports how much of each limit is used, and fails if the cart is too big.

@@ -39,19 +39,19 @@ end
 
 -- find the strand closest to a point
 -- args:
---   x,y [number]: point
+--   o [table]: place, anything with x,y
 --   r [number]: how far to look
 -- returns: [strand],[number]: the strand, and how far along it the closest point
 --   is; or nil if there is none
 -- callers: knot, stepshe, feel, tangle, stepphial
 -- globals:
 --   strands [table]: list of strands, oldest first
-function strandat(x,y,r)
+function strandat(o,r)
  local found,bp
  for s in all(strands) do
   local a=s.a
-  local pos=mid(0,(x-a.x)*s.ux+(y-a.y)*s.uy,s.len)
-  local d=dist(a.x+s.ux*pos,a.y+s.uy*pos,x,y)
+  local pos=mid(0,(o.x-a.x)*s.ux+(o.y-a.y)*s.uy,s.len)
+  local d=dist(o,a.x+s.ux*pos,a.y+s.uy*pos)
   if (d<r) found,bp,r=s,pos,d
  end
  return found,bp
@@ -66,7 +66,7 @@ end
 -- globals:
 --   strands [table]: list of strands, oldest first
 function tie(a,b,i)
- local ux,uy,len=toward(a.x,a.y,b.x,b.y)
+ local ux,uy,len=toward(a,b.x,b.y)
  if (len<2) return
  local s={a=a,b=b,ux=ux,uy=uy,len=len,wear=0}
  add(strands,s,i or #strands+1)
@@ -106,10 +106,10 @@ end
 --   strands [table]: list of strands, oldest first
 function knot(x,y)
  for n in all(nodes) do
-  if (dist(n.x,n.y,x,y)<6) return n
+  if (dist(n,x,y)<6) return n
  end
  local n={x=x,y=y,links={},comp=0}
- local s,pos=strandat(x,y,5)
+ local s,pos=strandat(n,5)
  if s then
   -- replace the strand by its two halves, just as old
   n.x,n.y=s.a.x+s.ux*pos,s.a.y+s.uy*pos

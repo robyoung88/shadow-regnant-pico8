@@ -8,36 +8,13 @@
 -- callers: drw.title, drw.dead, drw.reign
 -- globals: none
 function drawmask(x,y,k)
- -- horns that are legs
- for i=-1,1,2 do
-  for n=0,3 do
-   local kx,ky=x+i*(20+n*5),y-26+n*13
-   line(x+i*9,y-8+n*5,kx,ky,n%2==0 and 6 or 5)
-   line(kx,ky,x+i*(25+n*2),y-10+n*14,n%2==0 and 6 or 5)
-  end
- end
+ -- black behind it, then the picture, then the two large eyes that open
  ovalfill(x-14,y-22,x+14,y+16,0)
- ovalfill(x-13,y-21,x+13,y+13,7)
- -- a narrow jaw
- for i=0,12 do
-  line(x-9+i*.6,y+7+i,x+9-i*.6,y+7+i,7)
+ sspr(0,64,71,59,x-35,y-26)
+ for i=-6,6,12 do
+  ovalfill(x+i-4,y-6-k*3,x+i+4,y-6+k*3,0)
+  if (k>.5) circfill(x+i,y-6,1,14)
  end
- -- shadow on one side
- for i=0,28,2 do
-  line(x+8-abs(i-12)*.3,y-15+i,x+12-abs(i-12)*.4,y-15+i,6)
- end
- for i=-1,1,2 do
-  -- two large eyes and two small ones on each side
-  ovalfill(x+i*6-4,y-6-k*3,x+i*6+4,y-6+k*3,0)
-  if (k>.5) circfill(x+i*6,y-6,1,14)
-  circfill(x+i*4,y-13,1,0)
-  circfill(x+i*9,y-13,1,0)
-  -- a gold line down each cheek
-  line(x+i*6,y,x+i*4,y+10,10)
-  line(x+i*2,y+9,x+i*2,y+14,0)
- end
- line(x,y-21,x,y+18,8)
- circ(x,y-17,2,8)
 end
 
 -- draw the title
@@ -53,10 +30,10 @@ function drw.title()
  sigil(64,44,44,2,t()/90)
  drawash()
  drawmask(64,44,mid(0,sin(t()/7)*-2+1,1))
- center("\^w\^tdaughter",64,87,7)
- center("\^w\^tof the unlight",64,99,7)
- center("the dark must be fed",64,112,13)
- center("press "..gx,64,121,st%80<56 and 8 or 2)
+ center("\^w\^tdaughter",87,7)
+ center("\^w\^tof the unlight",99,7)
+ center("the dark must be fed",112,13)
+ center("press "..gx,121,st%80<56 and 8 or 2)
  if (best>0) print(numerals[best],3,3,10)
 end
 
@@ -74,18 +51,18 @@ end
 function drw.rite()
  sigil(64,56,52,3,t()/120)
  drawash()
- center("\^w\^t"..numerals[rite],64,10,8)
- center(rites[rite][1],64,25,7)
+ center("\^w\^t"..numerals[rite],10,8)
+ center(rites[rite][1],25,7)
  line(44,34,84,34,2)
  -- one line after another
- for i,l in ipairs(split(rites[rite][5],"\n")) do
-  if (st>i*14) center(l,64,36+i*8,st>i*14+10 and 6 or 5)
+ for i,l in ipairs(split(rites[rite][5],";")) do
+  if (st>i*14) center(l,36+i*8,st>i*14+10 and 6 or 5)
  end
  if rite==1 then
-  center(go.." start and end a line of silk",64,94,13)
-  center(gx.." strike",64,102,13)
+  center(go.." start and end a line of silk",94,13)
+  center(gx.." strike",102,13)
  end
- center(gx,64,118,st%80<56 and 8 or 2)
+ center(gx,118,st%80<56 and 8 or 2)
 end
 
 -- draw the choice of gifts as three cards
@@ -98,7 +75,7 @@ end
 --   pick [number]: selected gift, 1-3
 function drw.gift()
  drawash()
- center("\^tthe dark provides",64,10,7)
+ center("\^tthe dark provides",10,7)
  for i,g in ipairs(choice) do
   local on=i==pick
   local x,y=i*42-20,on and 32 or 36
@@ -110,12 +87,12 @@ function drw.gift()
   if (not on) pal(7,5)
   spr(15+g[3],x-4,y+16)
   pal(7,7)
-  center(g[1],x,y+38,on and 7 or 5)
-  local w=split(g[2],"\n")
-  center(w[1],x,y+48,on and 6 or 5)
-  center(w[2],x,y+55,on and 6 or 5)
+  center(g[1],y+38,on and 7 or 5,x)
+  local w=split(g[2],";")
+  center(w[1],y+48,on and 6 or 5,x)
+  center(w[2],y+55,on and 6 or 5,x)
  end
- center("\139 \145  "..gx.." accept",64,114,8)
+ center("\139 \145  "..gx.." accept",114,8)
 end
 
 -- draw her end
@@ -130,11 +107,11 @@ end
 function drw.dead()
  drawash()
  drawmask(64,44,max(0,1-st/60))
- center("the hunger remains",64,82,8)
- center(total.." devoured",64,92,5)
+ center("the hunger remains",82,8)
+ center(total.." devoured",92,5)
  if st>60 then
-  center(gx.." rise again",64,108,7)
-  center(go.." let it end",64,116,5)
+  center(gx.." rise again",108,7)
+  center(go.." let it end",116,5)
  end
 end
 
@@ -151,7 +128,7 @@ function drw.reign()
  sigil(64,46,56,2,-t()/50)
  drawash()
  drawmask(64,46,1)
- center("\^w\^tall is web",64,96,10)
- center(total.." devoured",64,110,6)
- if (st>90) center(gx,64,120,8)
+ center("\^w\^tall is web",96,10)
+ center(total.." devoured",110,6)
+ if (st>90) center(gx,120,8)
 end

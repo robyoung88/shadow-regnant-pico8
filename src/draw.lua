@@ -100,10 +100,10 @@ end
 --   kinds [table]: kinds of prey
 --   pillars [table]: list of pillars
 function findshade(p)
- local hood=kinds[p.k].w
+ local hood=kinds[p.k][4]
  p.shade={}
  for q in all(pillars) do
-  local dx,dy,d=toward(p.x,p.y,q.x,q.y)
+  local dx,dy,d=toward(p,q.x,q.y)
   if d<p.r+q.r then
    -- the sides of a shadow just touch the pillar. it starts inside the pillar,
    -- which is drawn over it later, and ends outside the light
@@ -138,7 +138,7 @@ function drawlight(p,core)
   c=star and 13 or 5
  end
  if (r<=0) return
- local hood,left,right=kinds[p.k].w,{},{}
+ local hood,left,right=kinds[p.k][4],{},{}
  if hood then
   left,right=slice(p.x,p.y,r,p.a-hood,p.a+hood,0,0)
  elseif #p.shade==0 and not tape then
@@ -156,14 +156,14 @@ end
 
 -- check whether a point is in anybody's light
 -- args:
---   x,y [number]: point
+--   o [table]: point, anything with x,y
 -- returns: [boolean]: true if it is, otherwise nil
 -- callers: drawshe, drawcavern
 -- globals:
 --   preys [table]: list of prey in the cavern
-function inlight(x,y)
+function inlight(o)
  for p in all(preys) do
-  if (shines(p,x,y)) return true
+  if (shines(p,o)) return true
  end
 end
 
@@ -219,13 +219,14 @@ end
 --   she [she]: shelob
 function drawshe()
  local s=she
- local open=inlight(s.x,s.y) or s.st!="prowl"
- local c,s1=cos(s.a),sin(s.a)
- local leg,body=open and 6 or 13,open and 4 or 2
+ local open=inlight(s) or s.st!="prowl"
+ local x,y,c,s1=s.x,s.y,cos(s.a),sin(s.a)
+ local leg,body,mark=open and 6 or 13,open and 4 or 2,open and 10 or 5
  if (s.hurt%6>3) leg,body=14,8
  for i,f in ipairs(s.feet) do
   -- from the hip over a raised knee to the foot
-  local hx,hy=s.x+c*(2-(i-1)%4),s.y+s1*(2-(i-1)%4)
+  local n=2-(i-1)%4
+  local hx,hy=x+c*n,y+s1*n
   local kx,ky=(hx+f.x)/2,(hy+f.y)/2-4
   local lc=f.glow>0 and (f.glow>8 and 7 or 14) or leg
   line(hx,hy,kx,ky,lc)
@@ -233,23 +234,24 @@ function drawshe()
   if (f.glow>8) circ(f.x,f.y,17-f.glow,8)
  end
  -- abdomen with a mark, then the head
- circfill(s.x-c*5,s.y-s1*5,5,0)
- circfill(s.x-c*5,s.y-s1*5,4,body)
- line(s.x-c*3,s.y-s1*3,s.x-c*8,s.y-s1*8,open and 10 or 5)
- circfill(s.x-c*5,s.y-s1*5,1,open and 10 or 5)
- circfill(s.x+c*2,s.y+s1*2,3,0)
- circfill(s.x+c*2,s.y+s1*2,2,body)
- for i=-1,1,2 do
-  local ex,ey=s.x+c*4-s1*i*1.5,s.y+s1*4+c*i*1.5
-  pset(ex,ey,14)
+ local bx,by,fx,fy=x-c*5,y-s1*5,x+c*2,y+s1*2
+ circfill(bx,by,5,0)
+ circfill(bx,by,4,body)
+ line(x-c*3,y-s1*3,x-c*8,y-s1*8,mark)
+ circfill(bx,by,1,mark)
+ circfill(fx,fy,3,0)
+ circfill(fx,fy,2,body)
+ for i=-1.5,1.5,3 do
+  pset(x+c*4-s1*i,y+s1*4+c*i,14)
  end
  -- an eye opens above her while she is being noticed: a pale one by the unseen
  local e=max(s.seen,s.pale)
  if e>0 and s.st=="prowl" then
   local h,c=e*3,s.pale>s.seen and 12 or e>.6 and 14 or 7
-  ovalfill(s.x-5,s.y-17-h,s.x+5,s.y-17+h,0)
-  oval(s.x-5,s.y-17-h,s.x+5,s.y-17+h,c)
-  circfill(s.x,s.y-17,e,c)
+  y-=17
+  ovalfill(x-5,y-h,x+5,y+h,0)
+  oval(x-5,y-h,x+5,y+h,c)
+  circfill(x,y,e,c)
  end
 end
 
@@ -264,7 +266,7 @@ end
 function drawprey(p)
  if (p.k==3) return
  -- walking away, a hood shows no face
- if kinds[p.k].w and sin(p.a)<-.4 then
+ if kinds[p.k][4] and sin(p.a)<-.4 then
   local c=p.k==5 and 13 or 8
   pal(1,c)
   pal(10,c)
@@ -346,7 +348,7 @@ function drawcavern()
  for o in all(phials) do drawburst(o,true) end
  for p in all(pillars) do
   circfill(p.x,p.y,p.r,0)
-  circ(p.x,p.y,p.r,inlight(p.x,p.y) and 6 or 2)
+  circ(p.x,p.y,p.r,inlight(p) and 6 or 2)
   circ(p.x,p.y,p.r-3,3)
  end
  -- graves: a dry stain and a husk
