@@ -9,7 +9,10 @@ the tremors in your silk, and strike before their light finds you.
 
 ## Playing
 
-You need PICO-8. Download [build/shelob.p8.png](build/shelob.p8.png), put it in your carts
+**[Play it in your browser](https://robyoung88.github.io/unlights-daughter-pico8/)**, with a
+keyboard, a gamepad or a touch screen.
+
+If you have PICO-8, you can also download [build/shelob.p8.png](build/shelob.p8.png), put it in your carts
 folder, then type `load shelob.p8.png` and `run`.
 
 | Control | Keyboard | Does |
@@ -40,6 +43,7 @@ Python 3, and PICO-8 for the `.png` and the compressed size check.
 
 ```
 tools/build.py --png    # release cart, in build/
+tools/build.py --html   # the web page too, in docs/. github pages serves that folder
 tools/debug.sh          # the same with a level select in the pause menu, the last rites
                         # unlocked, and a save that is gone when it stops
 ```

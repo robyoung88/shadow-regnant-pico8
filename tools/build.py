@@ -13,6 +13,7 @@ and then reports how much of each PICO-8 limit it uses. It fails if a limit is b
 usage:
   tools/build.py                 build shelob.p8 -> build/shelob.p8
   tools/build.py --png           also make build/shelob.p8.png, to share
+  tools/build.py --html          also make the web page in docs/, for github pages
   tools/build.py cart.p8 -o x.p8 any other cart
 
 Comments that stay: the first two lines of the cart, if they are comments (PICO-8
@@ -166,6 +167,7 @@ def main():
     ap.add_argument("cart", nargs="?", type=Path, default=root / "shelob.p8")
     ap.add_argument("-o", "--output", type=Path, help="default: build/ next to the cart")
     ap.add_argument("--png", action="store_true", help="also export a .p8.png")
+    ap.add_argument("--html", action="store_true", help="also export a web page to docs/")
     ap.add_argument("--pico8", help="path of the pico8 program")
     a = ap.parse_args()
 
@@ -212,6 +214,25 @@ def main():
         png = out.with_suffix(".p8.png")
         export(pico8, out, png)
         print(png)
+    if a.html:
+        if not pico8:
+            sys.exit("--html needs pico-8, see --help")
+        page = a.cart.parent / "docs/index.html"
+        page.parent.mkdir(exist_ok=True)
+        export(pico8, out, page)
+        # the exported page has no name, and is grey
+        html = page.read_text(encoding="utf-8")
+        words = title[0].lstrip("- ").split() if title else [a.cart.stem]
+        name = " ".join(w if w in ("of", "the", "and") else w.capitalize() for w in words)
+        for old, new in (("<title>PICO-8 Cartridge</title>", f"<title>{name}</title>"),
+                         ("background-color:#222;", "background-color:#000;")):
+            if old not in html:
+                print(f"warning: the exported page has no {old}")
+            html = html.replace(old, new, 1)
+        page.write_text(html, encoding="utf-8")
+        # github should serve the files as they are
+        (page.parent / ".nojekyll").touch()
+        print(page)
 
 
 if __name__ == "__main__":
