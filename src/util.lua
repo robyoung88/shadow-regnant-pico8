@@ -68,7 +68,7 @@ end
 --   c [number]: colour
 --   x [number]: middle, in pixels [optional] (64)
 -- returns: nothing
--- callers: drw.title, drw.rite, drw.gift, drw.dead, drw.reign
+-- callers: drw.title, drw.rite, drw.note, drw.gift, drw.dead, drw.reign
 -- globals: none
 function center(s,y,c,x)
  -- the first print is off screen, just to measure the width
@@ -78,7 +78,7 @@ end
 -- let ash drift up the screen, behind the words between hunts
 -- args: none
 -- returns: nothing
--- callers: drw.title, drw.rite, drw.gift, drw.dead, drw.reign
+-- callers: drw.title, drw.rite, drw.note, drw.gift, drw.dead, drw.reign
 -- globals: none
 function drawash()
  for i=1,24 do

@@ -69,6 +69,28 @@ function drw.rite()
  center(gx,118,st%80<56 and 8 or 2)
 end
 
+-- draw the note that was found last, and what she thinks of it
+-- args: none
+-- returns: nothing
+-- callers: _draw
+-- globals:
+--   numerals [table]: roman numerals
+--   story [table]: all notes
+--   gx [string]: x button glyph
+--   notes [number]: how many notes she has found, saved
+--   st [number]: frames spent on this screen
+function drw.note()
+ drawash()
+ center("\^t"..numerals[notes],8,10)
+ rectfill(5,22,122,82,6)
+ rect(7,24,120,80,5)
+ for i,l in ipairs(split(story[notes][1],";")) do center(l,22+i*8,0) end
+ if st>60 then
+  center(story[notes][2],94,8)
+  center(gx,118,7)
+ end
+end
+
 -- draw the choice of gifts as three cards
 -- args: none
 -- returns: nothing
@@ -89,7 +111,7 @@ function drw.gift()
   sigil(x,y+20,13,on and 8 or 5,on and t()/20 or i/16)
   -- each gift has its own mark in the circle
   if (not on) pal(7,5)
-  spr(15+g[3],x-4,y+16)
+  spr(16+g[3],x-4,y+16)
   pal(7,7)
   center(g[1],y+38,on and 7 or 5,x)
   local w=split(g[2],";")

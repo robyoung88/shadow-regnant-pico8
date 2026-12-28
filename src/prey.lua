@@ -88,18 +88,20 @@ end
 
 -- let prey into the cavern: alone, or a whole group for kinds that keep company
 -- args:
---   k [number]: kind, or 8
+--   k [number]: kind, or 9
 -- returns: nothing
 -- callers: upd.hunt
 -- globals:
 --   preys [table]: list of prey in the cavern
 --   wards [table]: kinds of prey that are guarded
 function enter(k)
- -- 8 is an unseen and a blade, each on its own way
- if (k==8) enter(2) k=3
+ -- 9 is an unseen and a blade, each on its own way
+ if (k==9) enter(2) k=3
  if (k==5) mourners_in() return
  -- a wielder comes as a guard of other prey, with a blade on the other side
  local p=add(preys,newprey(k==7 and rnd(wards) or k))
+ -- a bell for the carrier of a note
+ if (k==8) sfx(15,3) return
  if (k<6) return
  for side in all(k==6 and {10} or {-14,14}) do
   -- it comes in beside p, a little behind, and leaves by the same gate
@@ -302,7 +304,8 @@ function watch(p)
  elseif shines(p,she) and not blocked(p) then
   lit=true
   if (p.k==4 and t()*8%1<.12) wound(1)
-  she.seen+=notice/(1+have.shroud*.6)
+  -- the carrier of a note is on its guard
+  she.seen+=notice*(p.k==8 and 2 or 1)/(1+have.shroud*.6)
   if she.seen>=1 then
    if (p.st=="walk") sfx(6,3)
    alarm(p)

@@ -2,10 +2,10 @@
 
 -- switch to another screen
 -- args:
---   s [string]: screen: title, rite, hunt, gift, dead or reign
+--   s [string]: screen: title, rite, hunt, note, gift, dead or reign
 -- returns: nothing
--- callers: newgame, newhunt, upd.hunt, offer, upd.gift, upd.dead, upd.reign,
---   _init
+-- callers: newgame, newhunt, upd.hunt, upd.note, offer, upd.gift, upd.dead,
+--   upd.reign, _init
 -- globals:
 --   tune [number]: music pattern that was started last; changed here
 --   state [string]: current screen; changed here
@@ -31,11 +31,13 @@ end
 --   hunger [number]: strength left, 0-100. at 0 she dies; changed here
 --   total [number]: meals in this game; changed here
 --   rite [number]: current level; changed here
+--   noted [number]: rite in which she last found one, 0=none; changed here
 --   mode [number]: way to play, 1=all rites, 2=the last two
 function newgame()
  have={}
- for i,g in ipairs(gifts) do have[g[1]]=mode==2 and dget(i) or 0 end
+ for i,g in ipairs(gifts) do have[g[4]]=mode==2 and dget(i) or 0 end
  hunger,rite,total=100,mode==2 and #rites-1 or 1,0
+ noted=0
  go_to("rite")
 end
 
@@ -44,6 +46,7 @@ end
 -- returns: nothing
 -- callers: upd.rite
 -- globals:
+--   story [table]: all notes
 --   pillars [table]: list of pillars; changed here
 --   she [she]: shelob; changed here
 --   preys [table]: list of prey in the cavern; changed here
@@ -54,6 +57,11 @@ end
 --   lit [boolean]: she is in somebody's light this frame; changed here
 --   eaten [number]: meals in this rite; changed here
 --   nextin [number]: frames before more prey comes; changed here
+--   rite [number]: current level
+--   notes [number]: how many notes she has found, saved
+--   noted [number]: rite in which she last found one, 0=none
+--   due [number]: meals before a carrier comes [optional] (nil=none); changed here
+--   mode [number]: way to play, 1=all rites, 2=the last two
 function newhunt()
  newweb()
  pillars,preys,motes,graves,phials={},{},{},{},{}
@@ -74,6 +82,9 @@ function newhunt()
  end
  hunger=max(hunger,75)
  eaten,nextin,lit=0,60,false
+ -- the next note comes after 2-5 meals, once in each of the last rites. after it is
+ -- eaten, dying does not bring another
+ due=mode==2 and noted!=rite and notes<#story and 2+flr(rnd(4))
  go_to("hunt")
 end
 
@@ -83,7 +94,7 @@ upd,drw={},{}
 -- args:
 --   n [number]: frames that have to pass first
 -- returns: [boolean]: true if it was pressed, otherwise nil
--- callers: upd.title, upd.rite, upd.gift, upd.dead, upd.reign
+-- callers: upd.title, upd.rite, upd.note, upd.gift, upd.dead, upd.reign
 -- globals:
 --   st [number]: frames spent on this screen
 function pressed(n)
@@ -131,9 +142,11 @@ end
 --   nextin [number]: frames before more prey comes; changed here
 --   rite [number]: current level
 --   best [number]: highest rite finished, saved; changed here
+--   notes [number]: how many notes she has found, saved
+--   due [number]: meals before a carrier comes [optional] (nil=none); changed here
 --   st [number]: frames spent on this screen
 function upd.hunt()
- local r=rites[rite]
+ local r,n=rites[rite],notes
  lit=false
  foreach(preys,stepprey)
  foreach(phials,stepphial)
@@ -149,6 +162,7 @@ function upd.hunt()
   local k=rnd(split(r[2]))
   -- the mournful only come when there is somebody to mourn
   if (k==5 and #graves==0) k=1
+  if (due and eaten>=due) k,due=8
   enter(k)
   nextin=200
  end
@@ -160,6 +174,8 @@ function upd.hunt()
   hunger=0
   sfx(9,3)
   go_to("dead")
+ elseif notes>n then
+  go_to("note")
  elseif eaten>=r[3] and she.st=="prowl" then
   best=max(best,rite)
   dset(0,best)
@@ -167,6 +183,15 @@ function upd.hunt()
   if rite==#rites then go_to("reign")
   else offer() end
  end
+end
+
+-- a note: the hunt waits until it is read
+-- args: none
+-- returns: nothing
+-- callers: _update60
+-- globals: none
+function upd.note()
+ if (pressed(60)) go_to("hunt")
 end
 
 -- pick three gifts to choose from
@@ -182,7 +207,7 @@ function offer()
  local all6={}
  for g in all(gifts) do
   -- tremor is all or nothing
-  if (g[1]!="tremor" or have.tremor==0) add(all6,g)
+  if (g[4]!="tremor" or have.tremor==0) add(all6,g)
  end
  choice,pick={},2
  for i=1,3 do
@@ -209,11 +234,11 @@ function upd.gift()
  pick=mid(1,pick,3)
  if (o!=pick) sfx(0,3)
  if pressed(30) then
-  have[choice[pick][1]]+=1
+  have[choice[pick][4]]+=1
   rite+=1
   -- keep her gifts, to play the last two rites again
   if rite==#rites-1 then
-   for i,g in ipairs(gifts) do dset(i,have[g[1]]) end
+   for i,g in ipairs(gifts) do dset(i,have[g[4]]) end
   end
   go_to("rite")
  end

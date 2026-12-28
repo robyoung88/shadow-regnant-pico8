@@ -6,10 +6,11 @@
 -- callers: pico-8, once at startup
 -- globals:
 --   best [number]: highest rite finished, saved; changed here
+--   notes [number]: how many notes she has found, saved; changed here
 --   mode [number]: way to play, 1=all rites, 2=the last two; changed here
 function _init()
  cartdata("robyoung88_dotu_1")
- best,mode=dget(0),1
+ best,notes,mode=dget(0),dget(16),1
  poke(0x5f5c,255) -- no key repeat
  -- bone, blood and gold on black. from pico-8's second palette:
  --   1=night blue 2=dark plum 3=black brown 4=rust 5=ash 6=old bone 8=blood

@@ -230,7 +230,7 @@ function bite(p)
  sfx(5,3)
 end
 
--- finish a meal
+-- finish a meal. a carrier leaves its note, which is kept at once
 -- args: none
 -- returns: nothing
 -- callers: stepshe
@@ -240,11 +240,15 @@ end
 --   hunger [number]: strength left, 0-100. at 0 she dies; changed here
 --   eaten [number]: meals in this rite; changed here
 --   total [number]: meals in this game; changed here
+--   rite [number]: current level
+--   notes [number]: how many notes she has found, saved; changed here
+--   noted [number]: rite in which she last found one, 0=none; changed here
 function swallow()
  local s=she
  hunger=min(100,hunger+kinds[s.meal.k][3])
  eaten+=1
  total+=1
+ if (s.meal.k==8) notes+=1 noted=rite dset(16,notes)
  s.st,s.meal,s.cool="prowl",nil,10
 end
 

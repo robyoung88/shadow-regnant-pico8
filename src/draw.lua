@@ -7,7 +7,7 @@
 --   c [number]: colour
 --   turn [number]: angle
 -- returns: nothing
--- callers: drawcavern, drw.title, drw.rite, drw.gift, drw.reign
+-- callers: drawprey, drawcavern, drw.title, drw.rite, drw.gift, drw.reign
 -- globals: none
 function sigil(x,y,r,c,turn)
  circ(x,y,r,c)
@@ -276,6 +276,8 @@ function drawprey(p)
   if bright(p) then circ(p.x,p.y-2,7+t()*8%2,10)
   else pal(10,5) pal(7,6) end
  end
+ -- the carrier of a note has rays around its lamp
+ if (p.k==8) sigil(p.x,p.y-3,9+t()*4%2,10,t()/4)
  -- hands without a phial are empty
  if (p.k==7 and not p.phial) palt(7,true)
  -- the cord between the vigil

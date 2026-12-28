@@ -46,7 +46,7 @@ pass=.8       -- strength it keeps at a knot (0-1)
 wearn=300     -- frames of struggling that break a strand
 
 -- prey, one row for each kind: 1 pilgrim, 2 blade, 3 unseen, 4 lightbearer,
--- 5 mournful, 6 vigil, 7 wielder
+-- 5 mournful, 6 vigil, 7 wielder, 8 carrier of a note
 --   1 [number]: radius of its light, 0=none
 --   2 [number]: walking speed
 --   3 [number]: hunger it stills
@@ -57,7 +57,8 @@ kinds=rows[[25|.3|26
 30|.26|45
 40|.31|34|.1
 36|.34|36|.07
-26|.3|40]]
+26|.3|40
+42|.48|60]]
 glassr=24     -- a star glass burns her mouth while its light is larger than this
 mourners=3    -- how many mournful come at once, up to 4
 mournn=200    -- frames they stay at a grave
@@ -80,7 +81,7 @@ burnr=18      -- silk this close to it burns
 --   1 [string]: name
 --   2 [string]: kinds of prey that come, picked at random. a mournful one is
 --     replaced by a pilgrim while there is nobody to mourn. a wielder comes as a
---     guard of other prey, together with a blade. 8
+--     guard of other prey, together with a blade. 9
 --     is an unseen and a blade
 --   3 [number]: how many to eat
 --   4 [number]: most prey at once
@@ -88,29 +89,47 @@ burnr=18      -- silk this close to it burns
 rites=rows[[the pilgrims|1,1|5|2|their light makes them run.;wait at its edge, then strike.;;lay silk across their way,;rest a leg on it, and listen.
 the unseen|3,3,1|5|2|something small has come;wearing nothing but absence.;;my eyes are no use.;the web will show me where.
 the blades|2,2,1|6|2|these ones cut my lines,;and hunt what they can see.;;strike first.
-the watcher|8,8,1|6|3|one i cannot see tells;the blades where i am.;;a pale eye means it has me.;hide behind stone, or eat it.
+the watcher|9,9,1|6|3|one i cannot see tells;the blades where i am.;;a pale eye means it has me.;hide behind stone, or eat it.
 the mournful|5,5,1|6|2|they come from every side;to the last place i fed.;;their hoods hide everything;but what they face.;;i will come from behind.
 the light|4,1,3|7|2|an old star in a glass.;it swells and it fades.;;bright, it burns my mouth.;strike when the glass is dim.
 the vigil|6,6,1|6|2|two walk as one, each watching;where the other does not.;;neither of them;ever looks behind.
 the phials|7,7,1|6|3|two guard another. one hunts,;one throws a star at any noise.;;when it lands, i run,;or put stone between us.
-the procession|1,2,4,5,6,7,7,8,8|8|3|they come together now.;;one scream will scatter them.
-the offering|2,4,5,6,7,7,8,8|10|3|no more hiding what i am.;;feed, until the dark;has only my name.]]
-numerals=split"i,ii,iii,iv,v,vi,vii,viii,ix,x"
+the procession|1,2,4,5,6,7,7,9,9|8|3|they come together now.;;one scream will scatter them.
+the offering|2,4,5,6,7,7,9,9|10|3|no more hiding what i am.;;feed, until the dark;has only my name.]]
+numerals=split"i,ii,iii,iv,v,vi,vii,viii,ix,x,xi,xii"
 
 -- ways to play, chosen on the title once the last rite has been finished:
 -- 1 all rites, 2 the last two again
 modes=split"a new hunger,the last rites"
 
+-- notes, one row each, found in this order. their carriers only come when the last
+-- rites are played again:
+--   1 [string]: what the carrier wrote, with ; between lines. 6 lines of 27 letters
+--   2 [string]: what she thinks of it
+story=rows[[placeholder for note i|placeholder for answer i
+placeholder for note ii|placeholder for answer ii
+placeholder for note iii|placeholder for answer iii
+placeholder for note iv|placeholder for answer iv
+placeholder for note v|placeholder for answer v
+placeholder for note vi|placeholder for answer vi
+placeholder for note vii|placeholder for answer vii
+placeholder for note viii|placeholder for answer viii
+placeholder for note ix|placeholder for answer ix
+placeholder for note x|placeholder for answer x
+placeholder for note xi|placeholder for answer xi
+placeholder for note xii|placeholder for answer xii]]
+
 -- gifts, one to choose after each rite, one row each:
---   1 [string]: name, also its key in have
+--   1 [string]: name
 --   2 [string]: what it does, with ; between lines
 --   3 [number]: its mark, 1-6
+--   4 [string]: its key in have, which stays the same if the name changes
 -- the save keeps their numbers in this order, so new ones go at the end
-gifts=rows[[reach|strike;further|1
-haste|walk;faster|2
-silk|longer;lines|3
-tremor|feel as;you walk|4
-shroud|harder;to see|5
-patience|hunger;slower|6]]
+gifts=rows[[reach|strike;further|1|reach
+haste|walk;faster|2|haste
+silk|longer;lines|3|silk
+tremor|feel as;you walk|4|tremor
+shroud|harder;to see|5|shroud
+patience|hunger;slower|6|patience]]
 
 gx,go="\151","\142" -- x and o button glyphs

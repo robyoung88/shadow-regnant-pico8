@@ -30,6 +30,7 @@ again.
 
 Once you finish the last rite, the title screen also offers the last two rites on their own.
 You start them with the gifts you had when you last reached them.
+Listen for a bell there: someone is carrying a note.
 
 ## Building
 
@@ -44,3 +45,6 @@ tools/debug.sh          # the same with a level select in the pause menu, the la
 ```
 
 The build reports how much of each limit is used, and fails if the cart is too big.
+
+To edit the words of the game as plain text, take them out with `tools/script.py export`,
+change `script.txt`, and put them back with `tools/script.py import`.

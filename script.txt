@@ -1,0 +1,215 @@
+(daughter of the unlight: all the words in the game)
+(edit what comes after each colon. leave the part before the [speaker] as it is, because it says where the words go. speakers can be changed freely, as the game does not show them.)
+(line breaks are kept, and an empty line is a gap. lines in round brackets are remarks that the game never sees.)
+(please avoid these signs inside the text: | ; \ and curly brackets. capitals do not matter, as the game has only one kind of letter.)
+
+
+(----- title screen and pause menu. the two lines of the title and the pause menu have up to 16 letters, the two choices 21, the others 28 -----)
+
+Title, first line [game]: daughter
+
+Title, second line [game]: of the unlight
+
+Title, below the name [game]: the dark must be fed
+
+Title, before the x button [game]: press
+
+Pause menu, back to the title [game]: leave the dark
+
+Title, choice of a whole game [game]: a new hunger
+
+Title, choice of the last two rites [game]: the last rites
+
+
+(----- help before the first rite, up to 28 letters -----)
+
+First rite, after the o button [game]: start and end a line of silk
+
+First rite, after the x button [game]: strike
+
+
+(----- the rites: a name, and her words before the hunt. a line has up to 31 letters, and there is room for 9 lines, but only 6 in rite i -----)
+
+Rite I, name [game]: the pilgrims
+
+Rite I, before the hunt [daughter]: their light makes them run.
+wait at its edge, then strike.
+
+lay silk across their way,
+rest a leg on it, and listen.
+
+Rite II, name [game]: the unseen
+
+Rite II, before the hunt [daughter]: something small has come
+wearing nothing but absence.
+
+my eyes are no use.
+the web will show me where.
+
+Rite III, name [game]: the blades
+
+Rite III, before the hunt [daughter]: these ones cut my lines,
+and hunt what they can see.
+
+strike first.
+
+Rite IV, name [game]: the watcher
+
+Rite IV, before the hunt [daughter]: one i cannot see tells
+the blades where i am.
+
+a pale eye means it has me.
+hide behind stone, or eat it.
+
+Rite V, name [game]: the mournful
+
+Rite V, before the hunt [daughter]: they come from every side
+to the last place i fed.
+
+their hoods hide everything
+but what they face.
+
+i will come from behind.
+
+Rite VI, name [game]: the light
+
+Rite VI, before the hunt [daughter]: an old star in a glass.
+it swells and it fades.
+
+bright, it burns my mouth.
+strike when the glass is dim.
+
+Rite VII, name [game]: the vigil
+
+Rite VII, before the hunt [daughter]: two walk as one, each watching
+where the other does not.
+
+neither of them
+ever looks behind.
+
+Rite VIII, name [game]: the phials
+
+Rite VIII, before the hunt [daughter]: two guard another. one hunts,
+one throws a star at any noise.
+
+when it lands, i run,
+or put stone between us.
+
+Rite IX, name [game]: the procession
+
+Rite IX, before the hunt [daughter]: they come together now.
+
+one scream will scatter them.
+
+Rite X, name [game]: the offering
+
+Rite X, before the hunt [daughter]: no more hiding what i am.
+
+feed, until the dark
+has only my name.
+
+
+(----- the gifts: the cards are narrow, so up to 2 lines of 8 letters -----)
+
+Gifts, heading [game]: the dark provides
+
+Gifts, after the x button [game]: accept
+
+Gift 1 (reach), name [game]: reach
+
+Gift 1 (reach), what it does [game]: strike
+further
+
+Gift 2 (haste), name [game]: haste
+
+Gift 2 (haste), what it does [game]: walk
+faster
+
+Gift 3 (silk), name [game]: silk
+
+Gift 3 (silk), what it does [game]: longer
+lines
+
+Gift 4 (tremor), name [game]: tremor
+
+Gift 4 (tremor), what it does [game]: feel as
+you walk
+
+Gift 5 (shroud), name [game]: shroud
+
+Gift 5 (shroud), what it does [game]: harder
+to see
+
+Gift 6 (patience), name [game]: patience
+
+Gift 6 (patience), what it does [game]: hunger
+slower
+
+
+(----- when she starves, up to 26 letters -----)
+
+Death, heading [game]: the hunger remains
+
+Death, after the number of meals [game]: devoured
+
+Death, after the x button [game]: rise again
+
+Death, after the o button [game]: let it end
+
+
+(----- when the last rite is finished. the heading has up to 16 letters -----)
+
+Ending, heading [game]: all is web
+
+Ending, after the number of meals [game]: devoured
+
+
+(----- the notes, in the order they are found: up to 6 lines of 27 letters, and one line of 31 for her answer -----)
+
+Note I [carrier]: placeholder for note i
+
+Note I, answer [daughter]: placeholder for answer i
+
+Note II [carrier]: placeholder for note ii
+
+Note II, answer [daughter]: placeholder for answer ii
+
+Note III [carrier]: placeholder for note iii
+
+Note III, answer [daughter]: placeholder for answer iii
+
+Note IV [carrier]: placeholder for note iv
+
+Note IV, answer [daughter]: placeholder for answer iv
+
+Note V [carrier]: placeholder for note v
+
+Note V, answer [daughter]: placeholder for answer v
+
+Note VI [carrier]: placeholder for note vi
+
+Note VI, answer [daughter]: placeholder for answer vi
+
+Note VII [carrier]: placeholder for note vii
+
+Note VII, answer [daughter]: placeholder for answer vii
+
+Note VIII [carrier]: placeholder for note viii
+
+Note VIII, answer [daughter]: placeholder for answer viii
+
+Note IX [carrier]: placeholder for note ix
+
+Note IX, answer [daughter]: placeholder for answer ix
+
+Note X [carrier]: placeholder for note x
+
+Note X, answer [daughter]: placeholder for answer x
+
+Note XI [carrier]: placeholder for note xi
+
+Note XI, answer [daughter]: placeholder for answer xi
+
+Note XII [carrier]: placeholder for note xii
+
+Note XII, answer [daughter]: placeholder for answer xii
