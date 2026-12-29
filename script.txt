@@ -1,4 +1,4 @@
-(daughter of the unlight: all the words in the game)
+(shadow regnant: all the words in the game)
 (edit what comes after each colon. leave the part before the [speaker] as it is, because it says where the words go. speakers can be changed freely, as the game does not show them.)
 (line breaks are kept, and an empty line is a gap. lines in round brackets are remarks that the game never sees.)
 (please avoid these signs inside the text: | ; \ and curly brackets. capitals do not matter, as the game has only one kind of letter.)
@@ -6,9 +6,9 @@
 
 (----- title screen and pause menu. the two lines of the title and the pause menu have up to 16 letters, the three choices 21, the others 28 -----)
 
-Title, first line [game]: daughter
+Title, first line [game]: shadow
 
-Title, second line [game]: of the unlight
+Title, second line [game]: regnant
 
 Title, below the name [game]: the dark must be fed
 
@@ -152,8 +152,6 @@ slower
 
 Death, heading [game]: the hunger remains
 
-Death, after the number of meals [game]: devoured
-
 Death, after the x button [game]: rise again
 
 Death, after the o button [game]: let it end
@@ -163,7 +161,22 @@ Death, after the o button [game]: let it end
 
 Ending, heading [game]: the dark falls still
 
-Ending, after the number of meals [game]: devoured
+Ending, after the number of notes [game]: of 12 notes
+
+Ending, if one note is new [game]: , 1 new
+
+Ending, before the number of last rites [game]: last rites:
+
+Ending, before the time [game]: time
+
+Ending, last line but one [game]: the light bearers persist.
+
+Ending, last line [game]: feed the hunger
+
+
+(----- when she finds a note -----)
+
+Heading of a note just found [game]: a discovered note
 
 
 (----- the notes, in the order they are found: up to 6 lines of 29 letters, and one line of 31 for her answer -----)

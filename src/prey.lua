@@ -124,11 +124,11 @@ end
 --   bown [number]: frames of that with bowed heads
 --   kinds [table]: kinds of prey
 --   pillars [table]: list of pillars
---   she [she]: shelob
+--   she [she]: the spider
 --   preys [table]: list of prey in the cavern
 --   spyd [number]: how far from her they stay
---   notes [number]: how many notes she has found, saved
 --   woe [number]: how much harder the notes have made it, 0-3
+--   notes [number]: how many notes she has found, saved
 function stepprey(p)
  local kind=kinds[p.k]
  -- the light flickers. a star glass slowly swells and fades
@@ -289,7 +289,7 @@ function tangle(p)
  return .4
 end
 
--- let prey look out for shelob
+-- let prey look out for the spider
 --
 -- it notices her when she has been in its light for too long. the unseen see
 -- her in the dark instead, follow her and tell the hunters. a star glass burns her too.
@@ -300,7 +300,7 @@ end
 -- callers: stepprey
 -- globals:
 --   notice [number]: how fast she is noticed in light, per frame
---   she [she]: shelob; changed here
+--   she [she]: the spider; changed here
 --   spyr [number]: how far the unseen see her
 --   have [table]: how many she has of each gift, by key
 --   lit [boolean]: she is in somebody's light this frame; changed here
@@ -320,8 +320,7 @@ function watch(p)
  elseif shines(p,she) and not blocked(p) then
   lit=true
   if (p.k==4 and t()*8%1<.12) wound(1)
-  -- the carrier of a note is on its guard
-  she.seen+=notice*(p.k==8 and 2 or woe>1 and 1.5 or 1)/(1+have.shroud*.6)
+  she.seen+=notice*(woe>1 and p.k<8 and 1.5 or 1)/(1+have.shroud*.6)
   if she.seen>=1 then
    if (p.st=="walk") sfx(6,3)
    alarm(p)
@@ -338,7 +337,7 @@ end
 -- returns: nothing
 -- callers: watch
 -- globals:
---   she [she]: shelob
+--   she [she]: the spider
 --   preys [table]: list of prey in the cavern
 function betray()
  for q in all(preys) do
@@ -378,7 +377,7 @@ end
 -- callers: watch, scare
 -- globals:
 --   gates [table]: places {x,y} where prey come and go
---   she [she]: shelob
+--   she [she]: the spider
 function alarm(p)
  if (p.phial) hurl(p,she) return
  if (p.st!="walk") return
@@ -416,14 +415,14 @@ function scare(o,r)
  end
 end
 
--- check whether a pillar stands between a point and shelob
+-- check whether a pillar stands between a point and the spider
 -- args:
 --   o [table]: first point, anything with x,y
 -- returns: [boolean]: true if one does, otherwise nil
 -- callers: watch, stepphial
 -- globals:
 --   pillars [table]: list of pillars
---   she [she]: shelob
+--   she [she]: the spider
 function blocked(o)
  local dx,dy,d=toward(o,she.x,she.y)
  for p in all(pillars) do
@@ -476,7 +475,7 @@ end
 -- returns: nothing; changes o in place: n,shade,rows
 -- callers: upd.hunt
 -- globals:
---   she [she]: shelob
+--   she [she]: the spider
 --   fusen [number]: frames it lies before it bursts
 --   blastr [number]: how far the burst reaches
 --   blast [number]: hunger lost to it

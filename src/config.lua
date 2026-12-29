@@ -1,7 +1,7 @@
 -- comment syntax for arguments, attributes and globals:
 --   name [type]: interpretation [optional] (default)
 -- types: number, string, boolean, table, and these tables:
---   she: shelob herself, see newshe
+--   she: the spider herself, see newshe
 --   prey: see newprey
 --   node, strand, wave, pulse: parts of the web, see web.lua
 --   pillar: {x,y,r}, a round stone column that blocks walking and light
@@ -22,28 +22,43 @@ function rows(s)
  return t
 end
 
+-- settings: name, value, meaning. one table of text is cheaper than many globals
+for r in all(rows[[cw|128|width of the cavern
+ch|116|height. the strip below it shows hunger and silk
+hidespd|.75|walking speed
+silkspd|1.35|times this on her own silk
+striken|8|frames a strike lasts
+bitr|8|prey this close to a strike is caught
+restn|12|frames of standing still before she can feel the web
+notice|.07|how much of her is noticed per frame in light, 1=seen
+starve|.0585|hunger lost per frame, of 100
+wavespd|1.7|speed of a vibration along silk
+fade|.993|strength it keeps per frame (0-1)
+pass|.8|strength it keeps at a knot (0-1)
+wearn|300|frames of struggling that break a strand
+glassr|24|a star glass burns her mouth while its light is larger than this
+mourners|3|how many mournful come at once, up to 4
+mournn|200|frames they stay at a grave
+bown|60|frames of that with their heads bowed, before they look around
+scan|.375|how far the vigil look to each side, as an angle
+scanspd|.005|how fast they turn their heads, per frame
+spyr|40|how far the unseen see her
+spyd|30|how far from her they stay once they have seen her
+hearr|100|how far the wielders hear a loud noise
+throwr|50|how far they can throw. for noises beyond, the phial falls short
+missr|11|how far off a phial can land at full range. less when closer
+flyn|30|frames a phial flies
+fusen|100|frames it lies there before it bursts
+blastr|60|how far the burst reaches
+blast|60|hunger lost to it, of 100
+burnr|18|silk this close to it burns]]) do _ENV[r[1]]=r[2] end
+
 -- cavern ----------------------
-cw,ch=128,116 -- size. the strip below it shows hunger and silk
 -- where prey come in and go out: right, top, left, bottom, the way angles turn
 gates=rows[[127|58
 64|0
 0|58
 64|115]]
-
--- shelob ----------------------
-hidespd=.75   -- walking speed
-silkspd=1.35  -- times this on her own silk
-striken=8     -- frames a strike lasts
-bitr=8        -- prey this close to a strike is caught
-restn=12      -- frames of standing still before she can feel the web
-notice=.07    -- how much of her is noticed per frame in light, 1=seen
-starve=.045   -- hunger lost per frame, of 100
-
--- web -------------------------
-wavespd=1.7   -- speed of a vibration along silk
-fade=.993     -- strength it keeps per frame (0-1)
-pass=.8       -- strength it keeps at a knot (0-1)
-wearn=300     -- frames of struggling that break a strand
 
 -- prey, one row for each kind: 1 pilgrim, 2 blade, 3 unseen, 4 lightbearer,
 -- 5 mournful, 6 vigil, 7 wielder, 8 carrier of a note
@@ -58,24 +73,8 @@ kinds=rows[[25|.3|26
 40|.31|34|.1
 36|.34|36|.07
 26|.3|40
-42|.48|60]]
-glassr=24     -- a star glass burns her mouth while its light is larger than this
-mourners=3    -- how many mournful come at once, up to 4
-mournn=200    -- frames they stay at a grave
-bown=60       -- frames of that with their heads bowed, before they look around
-scan=.375     -- how far the vigil look to each side, as an angle
-scanspd=.005  -- how fast they turn their heads, per frame
-spyr=40       -- how far the unseen see her
-spyd=30       -- how far from her they stay once they have seen her
-hearr=100     -- how far the wielders hear a loud noise
-throwr=50     -- how far they can throw. for noises beyond, the phial falls short
-missr=11      -- how far off a phial can land at full range. less when closer
-flyn=30       -- frames a phial flies
-fusen=100     -- frames it lies there before it bursts
-blastr=60     -- how far the burst reaches
+36|.4|60]]
 wards=split"1,4" -- kinds of prey that a wielder and a blade guard
-blast=60      -- hunger lost to it, of 100
-burnr=18      -- silk this close to it burns
 
 -- rites, the levels, one row each:
 --   1 [string]: name
@@ -102,11 +101,11 @@ numerals=split"i,ii,iii,iv,v,vi,vii,viii,ix,x,xi,xii"
 -- 1 all rites, 2 the last two again, 3 read the notes
 modes=split"a new hunger,the last rites,grave goods"
 
--- notes, one row each, found in this order. their carriers only come when the last
--- rites are played again:
+-- notes, one row each, found in this order. their carriers come in the last two rites,
+-- until she has caught one:
 --   1 [string]: what the carrier wrote, with ; between lines. 6 lines of 29 letters
 --   2 [string]: what she thinks of it
--- the third, sixth and ninth each make the last rites harder: wider lights, eyes that
+-- the third, sixth and ninth each make the last rites harder when played again: wider lights, eyes that
 -- notice her sooner, and meals that still less. the twelfth ends that, unexplained
 story=rows[[he was lost in the utter dark;where bravery fears to tread.;;he must be saved.|my dark.
 something dwells in the dark.;it is hungry.;it sees the light;and hunts it.;;he must be saved.|they have forgotten my name.
@@ -126,7 +125,6 @@ the tale is obscured;a hidden place in the dark;let her suffer alone;;it is forg
 --   2 [string]: what it does, with ; between lines
 --   3 [number]: its mark, 1-6
 --   4 [string]: its key in have, which stays the same if the name changes
--- the save keeps their numbers in this order, so new ones go at the end
 gifts=rows[[reach|strike;further|1|reach
 haste|walk;faster|2|haste
 silk|longer;lines|3|silk

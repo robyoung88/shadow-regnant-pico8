@@ -1,4 +1,4 @@
-# Daughter of the Unlight
+# Shadow Regnant
 
 A stealth hunting game for [PICO-8](https://www.lexaloffle.com/pico-8.php).
 
@@ -9,11 +9,11 @@ the tremors in your silk, and strike before their light finds you.
 
 ## Playing
 
-**[Play it in your browser](https://robyoung88.github.io/unlights-daughter-pico8/)**, with a
+**[Play it in your browser](https://robyoung88.github.io/shadow-regnant-pico8/)**, with a
 keyboard, a gamepad or a touch screen.
 
-If you have PICO-8, you can also download [build/shelob.p8.png](build/shelob.p8.png), put it in your carts
-folder, then type `load shelob.p8.png` and `run`.
+If you have PICO-8, you can also download [build/shadow_regnant.p8.png](build/shadow_regnant.p8.png), put it in your carts
+folder, then type `load shadow_regnant.p8.png` and `run`.
 
 | Control | Keyboard | Does |
 |---|---|---|
@@ -32,12 +32,13 @@ There are ten rites. After each one you choose a gift. If you starve, you try th
 again.
 
 Once you finish the last rite, the title screen also offers the last two rites on their own.
-You start them with the gifts you had when you last reached them.
-Listen for a bell there: someone is carrying a note.
+You start them without any gifts.
+
+Listen for a bell in the last two rites: someone is carrying a note.
 
 ## Building
 
-The commented source is in `src`, and `shelob.p8` includes it, so you can run that cart
+The commented source is in `src`, and `shadow_regnant.p8` includes it, so you can run that cart
 directly while you work. The build strips the comments to fit PICO-8's limits. It needs
 Python 3, and PICO-8 for the `.png` and the compressed size check.
 
@@ -47,6 +48,9 @@ tools/build.py --html   # the web page too, in docs/. github pages serves that f
 tools/debug.sh          # the same with a level select in the pause menu, the last rites
                         # unlocked, and a save that is gone when it stops
 ```
+
+`tests/run.py` plays the game without a window and checks its rules. With `--shots` it also
+saves pictures of all screens, and with `--bot` a simple bot plays the last rites.
 
 The build reports how much of each limit is used, and fails if the cart is too big.
 

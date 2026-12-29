@@ -68,7 +68,8 @@ end
 --   c [number]: colour
 --   x [number]: middle, in pixels [optional] (64)
 -- returns: nothing
--- callers: drw.title, drw.rite, drw.note, drw.gift, drw.dead, drw.reign
+-- callers: drw.title, drw.rite, drw.note, drw.gift, drw.dead, drw.found,
+--   drw.reign
 -- globals: none
 function center(s,y,c,x)
  -- the first print is off screen, just to measure the width
