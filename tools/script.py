@@ -56,7 +56,7 @@ SECTIONS = {
     "notes": "the notes, in the order they are found: up to 6 lines of 29 letters, "
              "and one line of 31 for her answer",
 }
-INTRO = """(daughter of the unlight: all the words in the game)
+INTRO = """(shadow regnant: all the words in the game)
 (edit what comes after each colon. leave the part before the [speaker] as it is, because it says where the words go. speakers can be changed freely, as the game does not show them.)
 (line breaks are kept, and an empty line is a gap. lines in round brackets are remarks that the game never sees.)
 (please avoid these signs inside the text: | ; \\ and curly brackets. capitals do not matter, as the game has only one kind of letter.)

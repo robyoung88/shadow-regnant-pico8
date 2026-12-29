@@ -1,7 +1,7 @@
 -- comment syntax for arguments, attributes and globals:
 --   name [type]: interpretation [optional] (default)
 -- types: number, string, boolean, table, and these tables:
---   she: shelob herself, see newshe
+--   she: the spider herself, see newshe
 --   prey: see newprey
 --   node, strand, wave, pulse: parts of the web, see web.lua
 --   pillar: {x,y,r}, a round stone column that blocks walking and light

@@ -176,7 +176,7 @@ end
 --   nodes [table]: list of nodes of the web
 --   strands [table]: list of strands, oldest first
 --   pulses [table]: list of vibrations
---   she [she]: shelob
+--   she [she]: the spider
 --   st [number]: frames spent on this screen
 function drawweb()
  for s in all(strands) do
@@ -211,12 +211,12 @@ function drawweb()
  end
 end
 
--- draw shelob: hardly more than eyes in the dark, all of her in the light
+-- draw the spider: hardly more than eyes in the dark, all of her in the light
 -- args: none
 -- returns: nothing
 -- callers: drawcavern, drw.dead
 -- globals:
---   she [she]: shelob
+--   she [she]: the spider
 function drawshe()
  local s=she
  local open=inlight(s) or s.st!="prowl"
@@ -262,7 +262,7 @@ end
 -- callers: drawcavern
 -- globals:
 --   kinds [table]: kinds of prey
---   she [she]: shelob
+--   she [she]: the spider
 function drawprey(p)
  if (p.k==3) return
  -- walking away, a hood shows no face
@@ -332,7 +332,7 @@ end
 -- globals:
 --   gates [table]: places {x,y} where prey come and go
 --   pillars [table]: list of pillars
---   she [she]: shelob
+--   she [she]: the spider
 --   preys [table]: list of prey in the cavern
 --   graves [table]: places {x,y} of meals in this rite
 --   phials [table]: list of thrown phials, see hurl
@@ -412,7 +412,7 @@ end
 -- returns: nothing
 -- callers: _draw
 -- globals:
---   she [she]: shelob
+--   she [she]: the spider
 function drw.hunt()
  -- the screen shakes with a bite or a wound
  if (she.st=="feed" and she.tm>42 or she.hurt>12) camera(rnd(4)-2,rnd(4)-2)

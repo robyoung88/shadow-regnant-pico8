@@ -1,6 +1,6 @@
--- shelob ----------------------
+-- the spider ----------------------
 
--- make shelob, crouching in the middle of her cavern
+-- make the spider, crouching in the middle of her cavern
 --
 -- she attributes
 --   x,y [number]: middle of her body
@@ -39,7 +39,7 @@ end
 
 -- find where a foot wants to stand
 -- args:
---   s [she]: shelob, only read
+--   s [she]: the spider, only read
 --   i [number]: foot, 1-8
 -- returns: [number],[number]: place x,y
 -- callers: newshe, stepfeet
@@ -54,7 +54,7 @@ end
 
 -- walk her feet after her body: each one stays put until it is too far away
 -- args:
---   s [she]: shelob
+--   s [she]: the spider
 -- returns: nothing; changes s in place: feet
 -- callers: stepshe
 -- globals: none
@@ -85,7 +85,7 @@ function range()
  return 17+have.reach*5
 end
 
--- drive shelob with the buttons for one frame
+-- drive the spider with the buttons for one frame
 --
 -- d-pad=walk, o=start or end a line of silk, x=strike.
 --
@@ -95,7 +95,7 @@ end
 -- globals:
 --   hidespd [number]: her walking speed
 --   silkspd [number]: times this on her own silk
---   she [she]: shelob
+--   she [she]: the spider
 --   have [table]: how many she has of each gift, by key
 function stepshe()
  local s=she
@@ -132,7 +132,7 @@ end
 -- returns: nothing
 -- callers: stepshe
 -- globals:
---   she [she]: shelob
+--   she [she]: the spider
 function spin()
  local s=she
  if s.spin then
@@ -151,7 +151,7 @@ end
 -- globals:
 --   striken [number]: frames a strike lasts
 --   bitr [number]: prey this close to a strike is caught
---   she [she]: shelob
+--   she [she]: the spider
 --   preys [table]: list of prey in the cavern
 function strike()
  local s=she
@@ -179,7 +179,7 @@ end
 -- globals:
 --   striken [number]: frames a strike lasts
 --   bitr [number]: prey this close to a strike is caught
---   she [she]: shelob
+--   she [she]: the spider
 --   preys [table]: list of prey in the cavern
 function stepstrike()
  local s=she
@@ -216,7 +216,7 @@ end
 -- returns: nothing
 -- callers: stepstrike
 -- globals:
---   she [she]: shelob; changed here
+--   she [she]: the spider; changed here
 --   preys [table]: list of prey in the cavern
 --   graves [table]: places {x,y} of meals in this rite
 function bite(p)
@@ -236,7 +236,7 @@ end
 -- callers: stepshe
 -- globals:
 --   kinds [table]: kinds of prey
---   she [she]: shelob
+--   she [she]: the spider
 --   hunger [number]: strength left, 0-100. at 0 she dies; changed here
 --   eaten [number]: meals in this rite; changed here
 --   woe [number]: how much harder the notes have made it, 0-3
@@ -262,7 +262,7 @@ end
 -- globals:
 --   restn [number]: frames of standing still before she feels
 --   pulses [table]: list of vibrations
---   she [she]: shelob
+--   she [she]: the spider
 --   have [table]: how many she has of each gift, by key
 function feel()
  local s=she
@@ -294,7 +294,7 @@ end
 -- returns: nothing
 -- callers: stepstrike, stepprey, watch, stepphial
 -- globals:
---   she [she]: shelob; changed here
+--   she [she]: the spider; changed here
 --   hunger [number]: strength left, 0-100. at 0 she dies; changed here
 function wound(n)
  hunger-=n

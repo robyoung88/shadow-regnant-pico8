@@ -11,8 +11,8 @@ the files it pulls in with #include. This script writes a copy that
 and then reports how much of each PICO-8 limit it uses. It fails if a limit is broken.
 
 usage:
-  tools/build.py                 build shelob.p8 -> build/shelob.p8
-  tools/build.py --png           also make build/shelob.p8.png, to share
+  tools/build.py                 build shadow_regnant.p8 -> build/shadow_regnant.p8
+  tools/build.py --png           also make build/shadow_regnant.p8.png, to share
   tools/build.py --html          also make the web page in docs/, for github pages
   tools/build.py cart.p8 -o x.p8 any other cart
 
@@ -164,7 +164,7 @@ def main():
     root = Path(__file__).resolve().parent.parent
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cart", nargs="?", type=Path, default=root / "shelob.p8")
+    ap.add_argument("cart", nargs="?", type=Path, default=root / "shadow_regnant.p8")
     ap.add_argument("-o", "--output", type=Path, help="default: build/ next to the cart")
     ap.add_argument("--png", action="store_true", help="also export a .p8.png")
     ap.add_argument("--html", action="store_true", help="also export a web page to docs/")

@@ -36,7 +36,7 @@ BOT = {f"bot{n}{s}": ("bot", ALL, {"NOTES": n, "SEED": s})
 
 
 def cart(file, leave_out, words):
-    dev = (ROOT / "shelob.p8").read_text(encoding="utf-8")
+    dev = (ROOT / "shadow_regnant.p8").read_text(encoding="utf-8")
     code = "".join((ROOT / f).read_text(encoding="utf-8") + "\n"
                    for f in re.findall(r"^#include (.*)$", dev, re.M))
     code = re.sub(r"(?m)^ *--.*\n", "", code)
@@ -125,7 +125,7 @@ def main():
     # pico-8 mostly waits for its own clock, so more of them than processors is fine
     with ThreadPoolExecutor(8) as pool:
         carts = {} if args else {n: pool.submit(boots, ROOT / n) for n in
-                                 ("shelob.p8", "build/shelob.p8", "build/shelob_debug.p8")
+                                 ("shadow_regnant.p8", "build/shadow_regnant.p8", "build/shadow_regnant_debug.p8")
                                  if (ROOT / n).is_file()}
         jobs = {n: pool.submit(run, n, s) for n, s in todo.items()}
         for name, job in jobs.items():

@@ -57,7 +57,7 @@ end
 -- globals:
 --   story [table]: all notes
 --   pillars [table]: list of pillars; changed here
---   she [she]: shelob; changed here
+--   she [she]: the spider; changed here
 --   preys [table]: list of prey in the cavern; changed here
 --   graves [table]: places {x,y} of meals in this rite; changed here
 --   phials [table]: list of thrown phials, see hurl; changed here
@@ -159,7 +159,7 @@ end
 -- globals:
 --   starve [number]: hunger lost per frame
 --   rites [table]: the levels
---   she [she]: shelob; changed here
+--   she [she]: the spider; changed here
 --   preys [table]: list of prey in the cavern
 --   graves [table]: places {x,y} of meals in this rite
 --   phials [table]: list of thrown phials, see hurl

@@ -10,7 +10,7 @@
 --   best [number]: highest rite finished, saved; changed here
 --   runs [number]: how often the last rite was finished, saved; changed here
 function _init()
- cartdata("robyoung88_dotu_1")
+ cartdata("robyoung88_shadow_regnant_1")
  best,notes,runs,mode=dget(0),dget(16),dget(17),1
  poke(0x5f5c,255) -- no key repeat
  -- bone, blood and gold on black. from pico-8's second palette:
