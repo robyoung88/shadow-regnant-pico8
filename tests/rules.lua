@@ -16,7 +16,7 @@ quiet() newweb() p=newprey(1) p.x,p.y=60,60 p.path={{100,60},{64,115}} add(preys
 -- hidden outside light and behind pillar
 p=newprey(1) p.x,p.y=60,60 p.path={{110,58},{127,58}} add(preys,p) she.x,she.y=60,90 she.still=0 she.seen=0 wait(30) ok("dark is safe",she.seen==0 and p.st=="walk") p.x,p.y=60,60 pillars={{x=60,y=72,r=6}} she.x,she.y=60,83 wait(20) ok("pillar hides",she.seen==0 and DQ(p.x,p.y,she.x,she.y)<p.r,p.r) pillars={}
 -- strike from the edge
-quiet() p=newprey(1) p.x,p.y=60,60 p.path={{64,58},{64,115}} add(preys,p) she.x,she.y,she.dx,she.dy=60,83,0,-1 hunger=50 press(5) wait(10) ok("caught",she.st=="feed" and #preys==0) wait(60) ok("fed",eaten==1 and hunger>75,hunger)
+quiet() p=newprey(1) p.x,p.y=60,60 p.path={{64,58},{64,115}} add(preys,p) she.x,she.y,she.dx,she.dy=60,83,0,-1 hunger=50 press(5) wait(10) ok("caught",she.st=="feed" and #preys==0) wait(60) ok("fed",eaten==1 and hunger>74,hunger)
 -- strike unseen
 p=newprey(3) p.x,p.y=60,60 p.path={{60,70},{64,115}} add(preys,p) she.x,she.y,she.dx,she.dy=60,80,0,-1 she.cool=0 press(5) wait(9) ok("caught unseen",she.st=="feed" and she.meal.k==3) wait(60)
 -- blade fights, miss is loud

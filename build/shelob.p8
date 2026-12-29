@@ -16,7 +16,7 @@ striken|8|frames a strike lasts
 bitr|8|prey this close to a strike is caught
 restn|12|frames of standing still before she can feel the web
 notice|.07|how much of her is noticed per frame in light, 1=seen
-starve|.045|hunger lost per frame, of 100
+starve|.0585|hunger lost per frame, of 100
 wavespd|1.7|speed of a vibration along silk
 fade|.993|strength it keeps per frame (0-1)
 pass|.8|strength it keeps at a knot (0-1)
