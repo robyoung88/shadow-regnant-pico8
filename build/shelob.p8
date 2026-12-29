@@ -48,7 +48,7 @@ kinds=rows[[25|.3|26
 40|.31|34|.1
 36|.34|36|.07
 26|.3|40
-42|.48|60]]
+36|.4|60]]
 wards=split"1,4"
 rites=rows[[the pilgrims|1,1|5|2|their light makes them run.;wait at its edge, then strike.;;lay silk across their way,;rest a leg on it, and listen.
 the unseen|3,3,1|5|2|something small has come;wearing nothing but absence.;;my eyes are no use.;the web will show me where.
@@ -343,7 +343,6 @@ function swallow()
 local s=she
 hunger=min(100,hunger+kinds[s.meal.k][3]*(woe>2 and .6 or 1))
 eaten+=1
-total+=1
 if (s.meal.k==8) notes+=1 noted,page=true,notes dset(16,notes)
 s.st,s.meal,s.cool="prowl",nil,10
 end
@@ -550,7 +549,7 @@ end
 elseif shines(p,she) and not blocked(p) then
 lit=true
 if (p.k==4 and t()*8%1<.12) wound(1)
-she.seen+=notice*(p.k==8 and 2 or woe>1 and 1.5 or 1)/(1+have.shroud*.6)
+she.seen+=notice*(woe>1 and p.k<8 and 1.5 or 1)/(1+have.shroud*.6)
 if she.seen>=1 then
 if (p.st=="walk") sfx(6,3)
 alarm(p)
@@ -650,13 +649,13 @@ end
 function go_to(s)
 state,st=s,0
 woe=mode==2 and notes\3%4 or 0
-local n=s=="hunt" and 4 or 0
-if (n!=tune) music(n,900,3) tune=n
+local n=s=="hunt" and 4 or s=="found" and -1 or 0
+if (n!=tune) music(-1,500) tune,cue=n,true
 end
 function newgame()
 have={}
-for i,g in ipairs(gifts) do have[g[4]]=mode==2 and dget(i) or 0 end
-hunger,rite,total=100,mode==2 and #rites-1 or 1,0
+for g in all(gifts) do have[g[4]]=0 end
+hunger,rite,began=100,mode==2 and #rites-1 or 1,t()
 noted=false
 go_to("rite")
 end
@@ -677,7 +676,7 @@ fx,fy=x,y
 end
 hunger=max(hunger,75)
 eaten,nextin,lit=0,60,false
-due=mode==2 and not noted and notes<#story and 2+flr(rnd(4))
+due=rite>8 and not noted and notes<#story and 2+flr(rnd(4))
 go_to("hunt")
 end
 upd,drw={},{}
@@ -731,7 +730,11 @@ elseif eaten>=r[3] and she.st=="prowl" then
 best=max(best,rite)
 dset(0,best)
 sfx(1,3)
-if rite==#rites then go_to("reign")
+if rite==#rites then
+runs+=1
+dset(17,runs)
+took=t()-began
+go_to("reign")
 else offer() end
 end
 end
@@ -739,7 +742,7 @@ function upd.note()
 if mode==3 then
 page=choose(page,#story)
 if (pressed(10)) go_to("title")
-elseif pressed(60) then go_to("hunt") end
+elseif pressed(60) then go_to(notes<#story and "hunt" or "found") end
 end
 function offer()
 local all6={}
@@ -757,15 +760,16 @@ pick=choose(pick,3)
 if pressed(30) then
 have[choice[pick][4]]+=1
 rite+=1
-if rite==#rites-1 then
-for i,g in ipairs(gifts) do dset(i,have[g[4]]) end
-end
 go_to("rite")
 end
 end
 function upd.dead()
-if (pressed(60)) hunger=100 go_to("rite")
-if (btnp(4) and st>60) go_to("title")
+if (pressed(100)) hunger=100 go_to("rite")
+if (btnp(4) and st>100) go_to("title")
+end
+function upd.found()
+if (st==150) sfx(34,3)
+if (st>450) go_to("title")
 end
 function upd.reign()
 if (pressed(90)) mode=2 go_to("title")
@@ -1073,15 +1077,15 @@ center(gx,118,st%80<56 and 8 or 2)
 end
 function drw.note()
 drawash()
-center("\^t"..numerals[page],8,10)
+center("\^t"..(mode<3 and "a discovered note" or numerals[page]),8,10)
 if (page<=notes) rectfill(1,22,126,82,6)
 rect(3,24,124,80,5)
 if (mode==3) center("\139 \145  "..gx,118,7)
 if (page>notes) return
 local w=split(story[page][1],";")
 for i,l in ipairs(w) do center(l,46-#w*4+i*8,0) end
-if (st>60 or mode==3) center(story[page][2],94,8)
-if (st>60 and mode==2) center(gx,118,7)
+if (mode==3 or st>60 and page<#story) center(story[page][2],94,8)
+if (st>60 and mode<3) center(gx,118,7)
 end
 function drw.gift()
 drawash()
@@ -1104,27 +1108,37 @@ end
 center("\139 \145  "..gx.." accept",114,8)
 end
 function drw.dead()
+if st<45 then
+pal(split"7,7,7,7,7,7,7,7,7,7,7,7,7,7,7")
+drawshe()
+pal(0)
+return
+end
 drawash()
-drawmask(64,44,max(0,1-st/60))
-center("the hunger remains",82,8)
-center(total.." devoured",92,5)
-if st>60 then
+drawmask(64,44,max(0,1.7-st/60))
+center("the hunger remains",86,8)
+if st>100 then
 center(gx.." rise again",108,7)
 center(go.." let it end",116,5)
 end
+end
+function drw.found()
+center(story[#story][2],max(61,129-st/2),7)
 end
 function drw.reign()
 sigil(64,46,40+sin(t()/6)*3,8,t()/30)
 sigil(64,46,56,2,-t()/50)
 drawash()
 drawmask(64,46,1)
-center("\^tthe dark falls still",96,10)
-center(total.." devoured",110,6)
-if (st>90) center(gx,120,8)
+center("\^tthe dark falls still",84,10)
+center(notes.." of 12 notes"..(noted and ", 1 new" or ""),97,6)
+center("last rites: "..runs.."  time "..took\60 ..":"..sub("0"..took\1%60,-2),105,6)
+center("the light bearers persist.",114,8)
+center("feed the hunger "..gx,121,st%80<56 and 8 or 2)
 end
 function _init()
 cartdata("robyoung88_dotu_1")
-best,notes,mode=dget(0),dget(16),1
+best,notes,runs,mode=dget(0),dget(16),dget(17),1
 poke(0x5f5c,255)
 pal({[0]=0,129,130,128,132,133,134,7,136,4,9,11,12,141,8,15},1)
 menuitem(1,"leave the dark",function() go_to("title") end)
@@ -1132,6 +1146,7 @@ go_to("title")
 end
 function _update60()
 st+=1
+if (cue and st>30) music(tune,500,3) cue=false
 upd[state]()
 end
 function _draw()
@@ -1426,6 +1441,7 @@ __sfx__
 001a00000915300000000000915300000000000000000000091530000000000091530000000000000000000009153000000000009153000000000000000000000915300000000000915300000000000000000000
 1a0d002000000000000000000000000000000000000000002a67500000000002a62500000000002a635000000000000000000002a625000000000000000000002a67500000000000000000000000002a63500000
 1a0d002000000000000000000000000000000000000000002a67500000000002a62500000000002a635000000000000000000002a625000000000000000000002a67500000000002a635000002a6352a6452a655
+300a00000e073050730206500000000000000000000000000c043030450000000000000000000000000000000c023030250000000000000000000000000000000c01303015000000000000000000000000000000
 __music__
 01 10141844
 00 11151944

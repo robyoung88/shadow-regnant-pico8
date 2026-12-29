@@ -13,7 +13,7 @@ _init,_update60,_draw=nil,nil,nil
 keys,prev={},{}
 function btn(b) return keys[b]==true end
 function btnp(b) return keys[b]==true and not prev[b] end
-nsfx={} function sfx(n) nsfx[n]=(nsfx[n] or 0)+1 end function music() end
+nsfx={} function sfx(n) nsfx[n]=(nsfx[n] or 0)+1 end function music(n) nmus=n end
 sv={} function dset(a,b) sv[a]=b end function dget(a) return sv[a] or 0 end function cartdata() end
 clk=0 function t() return clk/60 end
 function tick() clk=(clk+1)%30000 _u() prev={} for b=0,5 do prev[b]=keys[b] end end

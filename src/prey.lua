@@ -320,8 +320,7 @@ function watch(p)
  elseif shines(p,she) and not blocked(p) then
   lit=true
   if (p.k==4 and t()*8%1<.12) wound(1)
-  -- the carrier of a note is on its guard
-  she.seen+=notice*(p.k==8 and 2 or woe>1 and 1.5 or 1)/(1+have.shroud*.6)
+  she.seen+=notice*(woe>1 and p.k<8 and 1.5 or 1)/(1+have.shroud*.6)
   if she.seen>=1 then
    if (p.st=="walk") sfx(6,3)
    alarm(p)

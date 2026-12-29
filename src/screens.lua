@@ -87,7 +87,7 @@ end
 --   st [number]: frames spent on this screen
 function drw.note()
  drawash()
- center("\^t"..numerals[page],8,10)
+ center("\^t"..(mode<3 and "a discovered note" or numerals[page]),8,10)
  if (page<=notes) rectfill(1,22,126,82,6)
  rect(3,24,124,80,5)
  if (mode==3) center("\139 \145  "..gx,118,7)
@@ -95,8 +95,9 @@ function drw.note()
  -- in the middle of the page, however many lines there are
  local w=split(story[page][1],";")
  for i,l in ipairs(w) do center(l,46-#w*4+i*8,0) end
- if (st>60 or mode==3) center(story[page][2],94,8)
- if (st>60 and mode==2) center(gx,118,7)
+ -- her last answer has to wait, see drw.found
+ if (mode==3 or st>60 and page<#story) center(story[page][2],94,8)
+ if (st>60 and mode<3) center(gx,118,7)
 end
 
 -- draw the choice of gifts as three cards
@@ -136,17 +137,33 @@ end
 -- globals:
 --   gx [string]: x button glyph
 --   go [string]: o button glyph
---   total [number]: meals in this game
 --   st [number]: frames spent on this screen
 function drw.dead()
+ -- first only her bones, in the dark
+ if st<45 then
+  pal(split"7,7,7,7,7,7,7,7,7,7,7,7,7,7,7")
+  drawshe()
+  pal(0)
+  return
+ end
  drawash()
- drawmask(64,44,max(0,1-st/60))
- center("the hunger remains",82,8)
- center(total.." devoured",92,5)
- if st>60 then
+ drawmask(64,44,max(0,1.7-st/60))
+ center("the hunger remains",86,8)
+ if st>100 then
   center(gx.." rise again",108,7)
   center(go.." let it end",116,5)
  end
+end
+
+-- draw the end of the story: her last answer rises out of the dark
+-- args: none
+-- returns: nothing
+-- callers: _draw
+-- globals:
+--   story [table]: all notes
+--   st [number]: frames spent on this screen
+function drw.found()
+ center(story[#story][2],max(61,129-st/2),7)
 end
 
 -- draw her triumph
@@ -155,14 +172,19 @@ end
 -- callers: _draw
 -- globals:
 --   gx [string]: x button glyph
---   total [number]: meals in this game
+--   noted [boolean]: she has found a note in this game
+--   notes [number]: how many notes she has found, saved
 --   st [number]: frames spent on this screen
+--   runs [number]: how often the last rite was finished, saved
+--   took [number]: how long the last game took, in seconds
 function drw.reign()
  sigil(64,46,40+sin(t()/6)*3,8,t()/30)
  sigil(64,46,56,2,-t()/50)
  drawash()
  drawmask(64,46,1)
- center("\^tthe dark falls still",96,10)
- center(total.." devoured",110,6)
- if (st>90) center(gx,120,8)
+ center("\^tthe dark falls still",84,10)
+ center(notes.." of 12 notes"..(noted and ", 1 new" or ""),97,6)
+ center("last rites: "..runs.."  time "..took\60 ..":"..sub("0"..took\1%60,-2),105,6)
+ center("the light bearers persist.",114,8)
+ center("feed the hunger "..gx,121,st%80<56 and 8 or 2)
 end

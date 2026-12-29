@@ -24,13 +24,13 @@ CAVERN = "drawcavern drawneeds drawshe drawweb drawprey sigil drawburst drawphia
 ALL = SCREENS + " " + CAVERN
 TESTS = {
     **{n: (n, ALL, {}) for n in ("rules", "enemies", "phials", "unseen", "groups", "replay", "note",
-                                 "debuffs", "goods")},
+                                 "debuffs", "goods", "music")},
     "follow1": ("follow", ALL, {"FROM": 1, "TO": 10}),
     "follow2": ("follow", ALL, {"FROM": 11, "TO": 20}),
     "speed": ("speed", SCREENS, {}),
     **{f"walk{i+1}": ("walk", ALL, {"FROM": i * 4 + 1, "TO": i * 4 + 4}) for i in range(4)},
 }
-SHOTS = {"shots": ("shots", CAVERN.replace(" sigil", ""), {}), "shots2": ("shots2", SCREENS.replace(" drawash center", ""), {})}
+SHOTS = {"shots": ("shots", CAVERN.replace(" sigil", ""), {}), "shots2": ("shots2", SCREENS.replace(" drawash center", "").replace(" drw.dead", ""), {})}
 BOT = {f"bot{n}{s}": ("bot", ALL, {"NOTES": n, "SEED": s})
        for n in (0, 3, 6, 9) for s in (1, 2)}
 
@@ -122,7 +122,8 @@ def main():
         sys.exit(__doc__)
     good = bad = 0
     shots = []
-    with ThreadPoolExecutor(min(4, os.cpu_count() or 1)) as pool:
+    # pico-8 mostly waits for its own clock, so more of them than processors is fine
+    with ThreadPoolExecutor(8) as pool:
         carts = {} if args else {n: pool.submit(boots, ROOT / n) for n in
                                  ("shelob.p8", "build/shelob.p8", "build/shelob_debug.p8")
                                  if (ROOT / n).is_file()}

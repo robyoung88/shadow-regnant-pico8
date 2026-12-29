@@ -73,7 +73,7 @@ kinds=rows[[25|.3|26
 40|.31|34|.1
 36|.34|36|.07
 26|.3|40
-42|.48|60]]
+36|.4|60]]
 wards=split"1,4" -- kinds of prey that a wielder and a blade guard
 
 -- rites, the levels, one row each:
@@ -101,11 +101,11 @@ numerals=split"i,ii,iii,iv,v,vi,vii,viii,ix,x,xi,xii"
 -- 1 all rites, 2 the last two again, 3 read the notes
 modes=split"a new hunger,the last rites,grave goods"
 
--- notes, one row each, found in this order. their carriers only come when the last
--- rites are played again:
+-- notes, one row each, found in this order. their carriers come in the last two rites,
+-- until she has caught one:
 --   1 [string]: what the carrier wrote, with ; between lines. 6 lines of 29 letters
 --   2 [string]: what she thinks of it
--- the third, sixth and ninth each make the last rites harder: wider lights, eyes that
+-- the third, sixth and ninth each make the last rites harder when played again: wider lights, eyes that
 -- notice her sooner, and meals that still less. the twelfth ends that, unexplained
 story=rows[[he was lost in the utter dark;where bravery fears to tread.;;he must be saved.|my dark.
 something dwells in the dark.;it is hungry.;it sees the light;and hunts it.;;he must be saved.|they have forgotten my name.
@@ -125,7 +125,6 @@ the tale is obscured;a hidden place in the dark;let her suffer alone;;it is forg
 --   2 [string]: what it does, with ; between lines
 --   3 [number]: its mark, 1-6
 --   4 [string]: its key in have, which stays the same if the name changes
--- the save keeps their numbers in this order, so new ones go at the end
 gifts=rows[[reach|strike;further|1|reach
 haste|walk;faster|2|haste
 silk|longer;lines|3|silk

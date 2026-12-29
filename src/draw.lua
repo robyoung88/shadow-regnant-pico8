@@ -214,7 +214,7 @@ end
 -- draw shelob: hardly more than eyes in the dark, all of her in the light
 -- args: none
 -- returns: nothing
--- callers: drawcavern
+-- callers: drawcavern, drw.dead
 -- globals:
 --   she [she]: shelob
 function drawshe()

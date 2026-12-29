@@ -32,8 +32,9 @@ There are ten rites. After each one you choose a gift. If you starve, you try th
 again.
 
 Once you finish the last rite, the title screen also offers the last two rites on their own.
-You start them with the gifts you had when you last reached them.
-Listen for a bell there: someone is carrying a note.
+You start them without any gifts.
+
+Listen for a bell in the last two rites: someone is carrying a note.
 
 ## Building
 

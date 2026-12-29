@@ -27,16 +27,21 @@ CODE = [
     ("title", "title, below the name", GAME, "screens", r'center\("', r'",112,13\)', 31),
     ("title", "title, before the x button", GAME, "screens", r'best<#rites and "', r' "\.\.gx', 28),
     ("title", "pause menu, back to the title", GAME, "main", r'menuitem\(1,"', r'",function', 16),
+    ("found", "heading of a note just found", GAME, "screens", r'mode<3 and "', r'" or numerals', 31),
     ("help", "first rite, after the o button", GAME, "screens", r'center\(go\.\." ', r'",94,13\)', 28),
     ("help", "first rite, after the x button", GAME, "screens", r'center\(gx\.\." ', r'",102,13\)', 28),
     ("gifts", "gifts, heading", GAME, "screens", r'center\("\\\^t', r'",10,7\)', 31),
     ("gifts", "gifts, after the x button", GAME, "screens", r'"\.\.gx\.\." ', r'",114,8\)', 21),
-    ("death", "death, heading", GAME, "screens", r'center\("', r'",82,8\)', 31),
-    ("death", "death, after the number of meals", GAME, "screens", r'center\(total\.\." ', r'",92,5\)', 26),
+    ("death", "death, heading", GAME, "screens", r'center\("', r'",86,8\)', 31),
     ("death", "death, after the x button", GAME, "screens", r'center\(gx\.\." ', r'",108,7\)', 28),
     ("death", "death, after the o button", GAME, "screens", r'center\(go\.\." ', r'",116,5\)', 28),
-    ("end", "ending, heading", GAME, "screens", r'center\("\\\^t', r'",96,10\)', 31),
-    ("end", "ending, after the number of meals", GAME, "screens", r'center\(total\.\." ', r'",110,6\)', 26),
+    ("end", "ending, heading", GAME, "screens", r'center\("\\\^t', r'",84,10\)', 31),
+    ("end", "ending, after the number of notes", GAME, "screens", r'center\(notes\.\." ', r'"\.\.\(noted', 20),
+    ("end", "ending, if one note is new", GAME, "screens", r'noted and "', r'" or ""', 8),
+    ("end", "ending, before the number of last rites", GAME, "screens", r'center\("', r' "\.\.runs', 14),
+    ("end", "ending, before the time", GAME, "screens", r'runs\.\."  ', r' "\.\.took', 7),
+    ("end", "ending, last line but one", GAME, "screens", r'center\("', r'",114,8\)', 31),
+    ("end", "ending, last line", GAME, "screens", r'center\("', r' "\.\.gx,121,st%80<56 and 8 or 2\)\nend', 28),
 ]
 SECTIONS = {
     "title": "title screen and pause menu. the two lines of the title and the pause menu have "
@@ -47,6 +52,7 @@ SECTIONS = {
     "gifts": "the gifts: the cards are narrow, so up to 2 lines of 8 letters",
     "death": "when she starves, up to 26 letters",
     "end": "when the last rite is finished. the heading has up to 31 letters",
+    "found": "when she finds a note",
     "notes": "the notes, in the order they are found: up to 6 lines of 29 letters, "
              "and one line of 31 for her answer",
 }

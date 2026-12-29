@@ -152,8 +152,6 @@ slower
 
 Death, heading [game]: the hunger remains
 
-Death, after the number of meals [game]: devoured
-
 Death, after the x button [game]: rise again
 
 Death, after the o button [game]: let it end
@@ -163,7 +161,22 @@ Death, after the o button [game]: let it end
 
 Ending, heading [game]: the dark falls still
 
-Ending, after the number of meals [game]: devoured
+Ending, after the number of notes [game]: of 12 notes
+
+Ending, if one note is new [game]: , 1 new
+
+Ending, before the number of last rites [game]: last rites:
+
+Ending, before the time [game]: time
+
+Ending, last line but one [game]: the light bearers persist.
+
+Ending, last line [game]: feed the hunger
+
+
+(----- when she finds a note -----)
+
+Heading of a note just found [game]: a discovered note
 
 
 (----- the notes, in the order they are found: up to 6 lines of 29 letters, and one line of 31 for her answer -----)
